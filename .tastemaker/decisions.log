@@ -167,3 +167,18 @@ wordmark looked cut off at the bottom.
   375, 1440 or 1920px: text width stays inside the wrapper's box at all three.
   208px is the effective font-size from 1440px up (clamp ceiling), 67.5px at
   375px (18vw, floor not reached).
+
+2026-09-20 | Footer wordmark: the L-A overlap
+- Measured glyph ink gaps in the browser (canvas actualBoundingBox, kerning
+  included) at 208px: AB 17, BD 23, DU 23, UL 27, LL 16, LA 9.3, AH 17 at zero
+  tracking. LA is inherently the tightest pair; at the -0.05em I had shipped it
+  was -1.1px (real overlap), and even the -0.02em that `.font-display` applies
+  left it at 5px, visibly cramped next to 13-27px elsewhere.
+- Found while doing this: `tracking-*` and `font-extrabold` utilities lose to
+  `.font-display` (letter-spacing -0.02em, weight 700, same layer), so the
+  "tracking-tighter" and "extrabold" I had written were never applying. Fixed
+  here with an inline letterSpacing for the wordmark rather than reordering CSS
+  that the whole site depends on. font-extrabold is still dead on that element;
+  left alone since weight 700 is what was reviewed and approved.
+- Now +0.02em: LA 13.5px, others 20-32px. Font-size vw trimmed 18 -> 17 to
+  absorb the extra width; fits with no clipping at 320, 375 and 1440px.

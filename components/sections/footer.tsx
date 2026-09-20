@@ -81,7 +81,14 @@ export function Footer() {
         aria-hidden="true"
         className="pointer-events-none mt-10 flex select-none justify-center overflow-hidden px-2 sm:mt-14"
       >
-        <p className="font-display whitespace-nowrap text-center text-[clamp(3rem,18vw,13rem)] font-extrabold uppercase leading-none tracking-tighter text-text/[0.07]">
+        {/* Inline letter-spacing on purpose: `.font-display` sets -0.02em, and a
+            tracking utility loses to it. The L-A pair is the tightest in this
+            word (ink gap ~5px at 208px against 13-27px for the rest), so it read
+            as overlapping; +0.02em brings it level with its neighbours. */}
+        <p
+          className="font-display whitespace-nowrap text-center text-[clamp(3rem,17vw,13rem)] font-extrabold uppercase leading-none text-text/[0.07]"
+          style={{ letterSpacing: "0.02em" }}
+        >
           {firstName}
         </p>
       </div>
