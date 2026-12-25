@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/json-ld";
 import { FloatingNav } from "@/components/nav";
+import { ProjectCard } from "@/components/project-card";
 import { Footer } from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
 import { getProject } from "@/lib/projects";
@@ -138,20 +139,16 @@ export default async function ArticlePage({ params }: Params) {
         </article>
 
         {project ? (
-          <aside className="mt-14 rounded-xl border border-line bg-surface p-6 sm:p-8">
-            <p className="eyebrow">The project behind this</p>
-            <h2 className="font-display mt-3 text-xl font-bold text-text">{project.name}</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted">{project.whatItIs}</p>
-            <div className="mt-5">
-              <Button href={`/work/${project.slug}`} variant="ghost">
-                Read the case study
-              </Button>
+          <aside className="mt-14 border-t border-line pt-8">
+            <h2 className="font-display text-2xl leading-tight text-text">The project behind this</h2>
+            <div className="mt-6">
+              <ProjectCard project={project} />
             </div>
           </aside>
         ) : null}
 
-        <div className="mt-10 rounded-xl border border-line p-6 sm:p-8">
-          <h2 className="font-display text-xl font-bold text-text">Building something like this?</h2>
+        <div className="mt-14 border-t border-line pt-8">
+          <h2 className="font-display text-2xl leading-tight text-text">Building something like this?</h2>
           <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
             I am open to full-time roles and select freelance projects in full-stack development and
             computer vision.
@@ -166,7 +163,7 @@ export default async function ArticlePage({ params }: Params) {
 
         {others.length ? (
           <div className="mt-14 border-t border-line pt-8">
-            <h2 className="eyebrow">More writing</h2>
+            <h2 className="font-display text-2xl leading-tight text-text">More writing</h2>
             <ul className="mt-4 flex flex-col gap-1">
               {others.map((a) => (
                 <li key={a.slug}>

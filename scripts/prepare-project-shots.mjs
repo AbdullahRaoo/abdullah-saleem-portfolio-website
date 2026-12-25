@@ -45,7 +45,7 @@ const JOBS = [
   // ---- UAV search and rescue (usernames redacted in the studio copies)
   [`${STUDIO}/uav-sar/drone-view-2.webp`, "uav-sar/tracking.webp", W1600],
   [`${STUDIO}/uav-sar/simulation-2.webp`, "uav-sar/simulation.webp", W1600],
-  // ground-station.webp and mission-map.webp (UAV) and hsm-lead-routing/whatsapp.webp were cut from
+  // ground-station.webp and mission-map.webp (UAV) and hsm-lead-routing/whatsapp-chat.webp were cut from
   // one-off screenshots that are no longer on disk. The committed WebP files are the masters;
   // they are intentionally not regenerated here.
 

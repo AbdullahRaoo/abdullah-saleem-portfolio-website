@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/json-ld";
 import { FloatingNav } from "@/components/nav";
+import { ProjectCard } from "@/components/project-card";
 import { ProjectVisual } from "@/components/project-visual";
 import { Footer } from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
@@ -72,7 +73,7 @@ export default async function ProjectPage({ params }: Params) {
   // Same kind of work first, so a visitor who came for vision sees more vision.
   const group = groupOf(project);
   const others = allWork
-    .filter((p) => p.slug !== project.slug)
+    .filter((p) => p.slug !== project.slug && p.media.kind === "image")
     .sort((a, b) => Number(groupOf(b) === group) - Number(groupOf(a) === group))
     .slice(0, 3);
   const articles = (project.writing ?? [])
@@ -160,7 +161,7 @@ export default async function ProjectPage({ params }: Params) {
           <Block label="The outcome">{project.outcome}</Block>
 
           {testimonial ? (
-            <figure className="border-y border-line py-8">
+            <figure className="border-t border-line pt-8">
               <h2 className="sr-only">What the client said</h2>
               <blockquote className="font-display text-pretty text-[1.4rem] font-medium! leading-[1.32] text-text">
                 &ldquo;{testimonial.quote}&rdquo;
@@ -247,19 +248,11 @@ export default async function ProjectPage({ params }: Params) {
         {others.length > 0 ? (
           <div className="mt-16 border-t border-line pt-8">
             <h2 className="font-display text-2xl leading-tight text-text">More work</h2>
-            <ul className="mt-4 divide-y divide-line border-y border-line">
+            <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-3">
               {others.map((p) => (
-                <li key={p.slug}>
-                  <Link
-                    href={`/work/${p.slug}`}
-                    className="group flex items-baseline justify-between gap-4 py-4"
-                  >
-                    <span className="font-display text-[17px] font-bold text-text decoration-2 underline-offset-4 group-hover:underline">{p.name}</span>
-                    <span className="shrink-0 text-[13px] text-muted">{p.discipline}</span>
-                  </Link>
-                </li>
+                <ProjectCard key={p.slug} project={p} size="compact" />
               ))}
-            </ul>
+            </div>
           </div>
         ) : null}
       </main>

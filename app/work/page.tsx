@@ -22,6 +22,15 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: `${site.url}/work`, siteName: site.name },
 };
 
+/**
+ * Rows of three with no gap at the end: when the count does not divide by three,
+ * the first two or four cards sit two to a row and are larger.
+ */
+function halves(count: number) {
+  const left = count % 3;
+  return left === 0 ? 0 : left === 2 ? 2 : 4;
+}
+
 export default function WorkIndexPage() {
   const groups = workGroups
     .map((g) => ({ ...g, items: allWork.filter((p) => groupOf(p) === g.id) }))
@@ -91,19 +100,59 @@ export default function WorkIndexPage() {
           ))}
         </nav>
 
-        {groups.map((g) => (
+        {groups.map((g) => {
+          // A project without a screenshot is a line of text, not a stand-in picture.
+          const pictured = g.items.filter((p) => p.media.kind === "image");
+          const plain = g.items.filter((p) => p.media.kind !== "image");
+          return (
           <section key={g.id} id={g.id} className="mt-16 scroll-mt-6">
             <h2 className="font-display text-2xl font-bold text-text">{g.title}</h2>
             <p className="mt-2 max-w-2xl text-[15px] text-muted">{g.blurb}</p>
-            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {g.items.map((project) => (
-                <Reveal key={project.slug}>
-                  <ProjectCard project={project} size={g.id === "sites" ? "compact" : "default"} />
+            <div className="mt-8 grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-6">
+              {pictured.map((project, i) => (
+                <Reveal
+                  key={project.slug}
+                  className={
+                    pictured.length === 1
+                      ? "md:col-span-2 lg:col-span-6"
+                      : i < halves(pictured.length)
+                        ? "lg:col-span-3"
+                        : "lg:col-span-2"
+                  }
+                >
+                  <ProjectCard
+                    project={project}
+                    size={pictured.length === 1 ? "lead" : g.id === "sites" ? "compact" : "default"}
+                  />
                 </Reveal>
               ))}
             </div>
+            {plain.length > 0 ? (
+              <ul className="mt-12 divide-y divide-line border-y border-line">
+                {plain.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/work/${p.slug}`} className="group grid gap-x-10 gap-y-1.5 py-5 md:grid-cols-12">
+                      <h3 className="font-display text-xl leading-tight text-text decoration-2 underline-offset-[5px] group-hover:underline md:col-span-4">
+                        {p.name}
+                      </h3>
+                      <div className="md:col-span-8">
+                        <p className="text-[15px] leading-relaxed text-muted">{p.whatItIs}</p>
+                        <p className="mt-1.5 text-[14px] leading-relaxed text-text">
+                          {p.metric ? `${p.metric.value} ${p.metric.label}. ` : ""}
+                          <span className="text-muted">
+                            {p.kind === "product" ? "Own product. " : ""}
+                            {p.stack.slice(0, 4).join(", ")}
+                          </span>
+                        </p>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </section>
-        ))}
+          );
+        })}
       </main>
 
       <Footer />

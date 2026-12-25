@@ -10,7 +10,7 @@ import desguacesShot from "@/public/projects/desguaces-el-sebadal/shot.webp";
 import espShot from "@/public/projects/espconsultores/shot.webp";
 import fenixAdmin from "@/public/projects/fenix-brokers/admin-panel.png";
 import ferretiendaShot from "@/public/projects/ferretienda-perez/shot.webp";
-import hsmWhatsapp from "@/public/projects/hsm-lead-routing/whatsapp.webp";
+import hsmWhatsapp from "@/public/projects/hsm-lead-routing/whatsapp-chat.webp";
 import libreriaShot from "@/public/projects/libreria-atlantic/shot.webp";
 import magicqcDashboard from "@/public/projects/magicqc/qc-dashboard.png";
 import nhShot from "@/public/projects/nh-podologo/shot.webp";
@@ -109,6 +109,8 @@ export type Project = {
   outcome: string;
   stack: string[];
   media: Media;
+  /** Real exchanges, word for word from the lead screenshot, shown on cards in its place. */
+  chat?: { question: string; answer: string }[];
   /** Extra frames, shown only on the case-study page. */
   gallery?: GalleryShot[];
   /** A quiet line under the lead picture, e.g. when it is an illustration. */
@@ -464,6 +466,18 @@ export const projects: Project[] = [
     outcome:
       "Manual data entry is gone entirely, response times dropped sharply, and the booking calendar stays full without an administrator babysitting an inbox.",
     stack: ["n8n", "WhatsApp API", "GoHighLevel", "LLM routing", "Webhooks"],
+    chat: [
+      {
+        question: "¿Realizan densitometrías?",
+        answer:
+          "Sí, en el Hospital Santa Margarita realizamos densitometrías. Si deseas más información o quieres agendar una cita, estoy aquí para ayudarte. ¿Te gustaría reservar una cita para una densitometría?",
+      },
+      {
+        question: "¿Hacen TAC con contraste?",
+        answer:
+          "Sí, en el Hospital Santa Margarita realizamos TAC con contraste. Si deseas más información o quieres agendar una cita, estoy aquí para ayudarte. ¿Te gustaría reservar una cita para un TAC con contraste?",
+      },
+    ],
     media: {
       kind: "image",
       src: hsmWhatsapp,

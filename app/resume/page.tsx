@@ -36,10 +36,10 @@ const firstSentence = (text: string) => {
 
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-/** Section heading: an eyebrow on screen, a ruled caps label on paper. */
+/** Section heading: a plain heading on screen, a ruled caps label on paper. */
 function H({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="eyebrow mt-10 border-b border-line pb-2 print:mt-4 print:border-black print:pb-1 print:text-[9pt] print:uppercase print:tracking-[0.1em] print:text-black">
+    <h2 className="font-display mt-12 border-b border-line pb-2 text-2xl leading-tight text-text print:font-sans print:font-semibold print:mt-4 print:border-black print:pb-1 print:text-[9pt] print:uppercase print:tracking-[0.1em] print:text-black">
       {children}
     </h2>
   );

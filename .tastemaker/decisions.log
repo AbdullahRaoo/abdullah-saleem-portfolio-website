@@ -238,3 +238,11 @@ Asked for: "make sure that AI slop is removed". Judged as HR, a CEO, a peer engi
 - Work leads with Real and the PPE footage; the MagicQC dashboard is a loud first picture.
 - Rejected: garment-station photos from the studio site. They are AI-made and would pose as proof.
 - Bare domain now redirects to www in next.config.ts; it was serving a second copy of every page.
+
+2026-12-25 | Work page, case studies, articles, resume (pending review)
+- Projects without a screenshot are text rows on /work. The repeated "How it works" stand-in picture is
+  now only on those projects' own case studies.
+- /work grid never ends on a hole: 2-up rows first, then 3-up.
+- Hospital chat card is the real exchange as text; the screenshot was unreadable at card size.
+- Case studies end with pictures of related work. Articles show their project's picture. No boxed asides.
+- The small grey label style (.eyebrow) is deleted; the resume has real headings. The PDF layout is unchanged.

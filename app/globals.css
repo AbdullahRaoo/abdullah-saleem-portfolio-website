@@ -155,18 +155,6 @@
     letter-spacing: -0.02em;
   }
 
-  /*
-    Eyebrow is the body sans (not mono) in caps: mono everywhere read as a
-    terminal. Mono is now reserved for real data (HUD, tags, counters).
-  */
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    line-height: 1.3;
-    font-weight: 600;
-    color: var(--color-muted);
-  }
-
   /* Every section heading on the home page. One size, no label above it. */
   .section-title {
     font-family: var(--font-display);

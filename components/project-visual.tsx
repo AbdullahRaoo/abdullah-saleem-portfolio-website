@@ -10,6 +10,9 @@ import type { Project } from "@/lib/projects";
  * `fit: "contain"` and are shown whole. The case-study page passes
  * `whole` and always gets the full picture.
  *
+ * A project with `chat` shows real exchanges as text on a card, because a chat
+ * screenshot is unreadable at that size; its case study shows the screenshot.
+ *
  * Projects with no screenshot get a diagram of how the system works instead.
  */
 export function ProjectVisual({
@@ -26,6 +29,26 @@ export function ProjectVisual({
   /** The lead rows show a larger picture. */
   wide?: boolean;
 }) {
+  if (project.chat && !whole) {
+    return (
+      <div lang="es" className="@container w-full">
+        <div className="flex flex-col justify-center gap-3 overflow-hidden rounded-lg border border-line bg-surface p-5 @sm:aspect-[16/10] text-[13px] leading-snug @md:p-7 @md:text-[17px]">
+          {project.chat.map(({ question, answer }, i) => (
+            // Small cards have room for one exchange, the wide row for two.
+            <div key={question} className={`flex-col gap-3 ${i === 0 ? "flex" : "hidden @2xl:flex"}`}>
+              <p className="max-w-[80%] self-end rounded-lg rounded-br-sm bg-primary px-3.5 py-2.5 font-medium text-on-primary">
+                {question}
+              </p>
+              <p className="max-w-[88%] self-start rounded-lg rounded-bl-sm border border-line bg-bg px-3.5 py-2.5 text-text">
+                {answer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   if (project.media.kind === "image") {
     const { src, focus, fit } = project.media;
     const contain = whole || fit === "contain";
