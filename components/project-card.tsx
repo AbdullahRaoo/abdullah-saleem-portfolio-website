@@ -1,13 +1,12 @@
-import Link from "next/link";
-
 import { ProjectVisual } from "@/components/project-visual";
 import type { Project } from "@/lib/projects";
+import Link from "next/link";
 
 /**
- * A project card. The whole card is one link to the case-study page, so the
- * click target is obvious and generous. The deeper problem/build/quote content
- * lives on that page rather than inside a disclosure here, which also keeps the
- * card free of nested interactive elements.
+ * A project: its picture, then its text on the page background. No box around
+ * the two, because the screenshot already has an edge and a second frame around
+ * every project is what made the grid look like a template. The whole thing is
+ * one link to the case study.
  *
  * `size` sets how much weight a project gets. "lead" is a wide row with the
  * picture beside the text. "compact" is for the small business sites, where the
@@ -20,8 +19,7 @@ export function ProjectCard({
 }: {
   project: Project;
   size?: "lead" | "default" | "compact";
-  /** 3 inside a section that already has its own h2; 2 on the archive index,
-   *  where the cards sit directly under the page h1. */
+  /** 3 inside a section that already has its own h2; 2 directly under an h1. */
   headingLevel?: 2 | 3;
 }) {
   const Heading = (headingLevel === 2 ? "h2" : "h3") as "h2" | "h3";
@@ -31,64 +29,34 @@ export function ProjectCard({
   return (
     <Link
       href={`/work/${project.slug}`}
-      className={`group flex h-full w-full flex-col ${lead ? "lg:grid lg:grid-cols-[1.45fr_1fr]" : ""} overflow-hidden rounded-xl border border-line bg-surface transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal-strong`}
+      className={`group flex w-full flex-col gap-5 ${lead ? "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12" : ""} rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal-strong`}
     >
-      <div className={lead ? "lg:[&>div]:h-full lg:[&>div]:border-b-0 lg:[&>div]:border-r" : ""}>
-        <ProjectVisual project={project} />
+      <div className={lead ? "lg:col-span-8" : ""}>
+        <ProjectVisual project={project} wide={lead} />
       </div>
 
-      <div className={`flex flex-1 flex-col gap-4 ${lead ? "p-6 lg:gap-5 lg:p-9" : "p-6"}`}>
-        <div className="flex items-center gap-2 text-[12px] font-medium text-muted">
-          <span>{project.discipline}</span>
-          {project.year ? (
-            <>
-              <span className="text-line" aria-hidden="true">
-                /
-              </span>
-              <span>{project.year}</span>
-            </>
-          ) : null}
-          {project.kind === "product" ? (
-            <span className="ml-auto rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-text">
-              Product
-            </span>
-          ) : null}
-        </div>
+      <div className={lead ? "lg:col-span-4" : ""}>
+        <Heading
+          className={`font-display leading-tight text-text decoration-2 underline-offset-[5px] group-hover:underline ${
+            lead ? "text-2xl lg:text-4xl" : compact ? "text-lg" : "text-2xl"
+          }`}
+        >
+          {project.name}
+        </Heading>
+        <p className="mt-2 text-[15px] leading-relaxed text-muted">{project.whatItIs}</p>
 
-        <div>
-          <Heading
-            className={`font-display font-bold leading-tight text-text ${
-              lead ? "text-2xl lg:text-4xl" : compact ? "text-xl" : "text-2xl"
-            }`}
-          >
-            {project.name}
-          </Heading>
-          <p className="mt-2 text-[15px] leading-relaxed text-text/90">{project.whatItIs}</p>
-        </div>
-
-        {project.metric ? (
-          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <span
-              className={`font-display whitespace-nowrap font-bold text-text ${lead ? "text-2xl lg:text-3xl" : "text-2xl"}`}
-            >
-              {project.metric.value}
-            </span>
-            <span className="text-[14px] leading-snug text-muted">{project.metric.label}</span>
+        {project.metric && !compact ? (
+          <p className="mt-3 text-[15px] leading-relaxed text-text">
+            <strong className="font-semibold">{project.metric.value}</strong> {project.metric.label}
           </p>
         ) : null}
 
         {compact ? null : (
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-          <p className="text-[12px] font-medium leading-relaxed text-muted">
-            {project.stack.slice(0, 4).join(" · ")}
+          <p className="mt-3 text-[14px] leading-relaxed text-muted">
+            {project.kind === "product" ? "Own product. " : ""}
+            {project.stack.slice(0, 4).join(", ")}
+            {project.year ? `. ${project.year}` : ""}
           </p>
-          <span className="shrink-0 text-[13px] font-semibold text-signal-strong">
-            Case study{" "}
-            <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-0.5">
-              &rarr;
-            </span>
-          </span>
-        </div>
         )}
       </div>
     </Link>

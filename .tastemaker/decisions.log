@@ -226,3 +226,15 @@ Performance (measured, throttled mobile):
 - Rejected: content-visibility on the sections below the fold. It would cut initial layout cost
   but the estimated heights make the nav's anchor jumps land off target.
 - TBT is noisy on a busy machine (190 to 530ms across identical builds); do not over-read one run.
+
+2026-12-25 | Second hiring pass: remove what still read as generated (pending review)
+Asked for: "make sure that AI slop is removed". Judged as HR, a CEO, a peer engineer and the owner.
+- Removed the labelled divider above every section, the orange highlighted phrase in the headline,
+  the boxed cards (work, quotes, skills, writing, contact) and the centred buttons under sections.
+- Headings are plain nouns. Slogans of the "X, not Y" kind are gone from my copy; client quotes stay verbatim.
+- "4+ yrs" tiles became four results, each linked to the project it came from.
+- Skills are a table with a "used in" column. A tool with no project or job behind it is not listed.
+- Adjectives shown as metrics ("Multi-site", "On board", "Real time") were deleted.
+- Work leads with Real and the PPE footage; the MagicQC dashboard is a loud first picture.
+- Rejected: garment-station photos from the studio site. They are AI-made and would pose as proof.
+- Bare domain now redirects to www in next.config.ts; it was serving a second copy of every page.

@@ -29,7 +29,7 @@ const services = [
   },
   {
     name: "Websites and online stores",
-    body: "Fast, search-friendly business sites and e-commerce, in more than one language where the market needs it, with the forms and analytics that make them earn their keep.",
+    body: "Fast, search-friendly business sites and e-commerce, in more than one language where the market needs it, with contact forms and analytics set up.",
     proof: ["canasta-shop", "palazzo-del-benessere", "animated-film-network"],
   },
   {
@@ -50,7 +50,7 @@ const steps = [
     d: "What you want built or automated, and the tools you use today. I reply within a day with how I would build it and what is realistic.",
   },
   { t: "Scope agreed first", d: "What is in, what is out, and what done looks like, written down before any work starts." },
-  { t: "A working demo at every milestone", d: "You see running software early and often, not a big reveal at the end." },
+  { t: "A working demo at every milestone", d: "You see running software from the first weeks, so changes are cheap to make." },
   { t: "Handover notes", d: "So your team owns what we build and does not need me to keep it running." },
 ];
 
@@ -122,9 +122,8 @@ export default function HirePage() {
           <span aria-hidden="true">&larr;</span> Back home
         </Link>
 
-        <p className="eyebrow mt-6">Work with me</p>
         <h1 className="font-display mt-4 max-w-3xl text-[clamp(2.2rem,5vw,3.6rem)] font-extrabold leading-[1.03] tracking-tight text-text">
-          A developer who can take it from idea to running system.
+          Hire me for a role or a project.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
           I build full-stack platforms, business websites, automation and computer vision systems,
@@ -148,20 +147,19 @@ export default function HirePage() {
           <h2 id="build" className="font-display text-2xl font-bold text-text">
             What I can build for you
           </h2>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+          <ul className="mt-6 divide-y divide-line border-y border-line">
             {services.map((s) => (
-              <li key={s.name} className="flex flex-col rounded-xl border border-line bg-surface p-6">
+              <li key={s.name} className="py-7">
                 <h3 className="font-display text-xl font-bold leading-snug text-text">{s.name}</h3>
-                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{s.body}</p>
-                <p className="eyebrow mt-5">Proof</p>
-                <ul className="mt-2 flex flex-wrap gap-x-4">
+                <p className="mt-2 max-w-2xl text-[16px] leading-relaxed text-muted">{s.body}</p>
+                <ul className="mt-3 flex flex-wrap gap-x-5">
                   {s.proof.map((slug) => {
                     const p = getProject(slug);
                     return p ? (
                       <li key={slug}>
                         <Link
                           href={`/work/${slug}`}
-                          className="-my-2 inline-block py-3 text-[14px] font-semibold text-text underline underline-offset-4 transition-colors hover:text-signal-strong"
+                          className="-my-2 inline-block py-3 text-[15px] font-medium text-text underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-text"
                         >
                           {p.name}
                         </Link>
@@ -203,10 +201,10 @@ export default function HirePage() {
           </dl>
         </section>
 
-        <div className="mt-16 rounded-xl border border-line bg-surface p-7 sm:p-9">
-          <h2 className="font-display text-2xl font-bold text-text">Tell me what you are building.</h2>
+        <div className="mt-16 border-t border-line pt-10">
+          <h2 className="font-display text-2xl font-bold text-text">Send me the role or the project.</h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
-            Send the problem and the tools you use today. I will reply within a day with how I would
+            A few lines and the tools you use today is enough. I will reply within a day with how I would
             build it and what is realistic.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

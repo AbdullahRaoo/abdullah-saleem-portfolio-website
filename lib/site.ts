@@ -23,7 +23,7 @@ export const site = {
 
   title: "Abdullah Saleem · Full-Stack Developer & Computer Vision Engineer",
   description:
-    "Full-stack developer and computer vision engineer in Islamabad. ERP and admin platforms, websites, automation, and real-time vision that ships on real hardware.",
+    "Full-stack developer and computer vision engineer in Islamabad. ERP and admin platforms, websites, automation, and real-time detection on Raspberry Pi, Jetson and factory cameras.",
 
   /** Where I am. Remote work is the norm, so the time zone is stated, not implied. */
   location: {

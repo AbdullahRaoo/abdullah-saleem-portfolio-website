@@ -63,7 +63,7 @@ export const experience: Role[] = [
     bullets: [
       "Engineered and deployed an end-to-end industrial computer vision system now running at a client site: YOLO and PyTorch models integrated into a live production line for real-time inspection.",
       "Deployed models across edge hardware (NVIDIA Jetson and Raspberry Pi), using ONNX export and TensorRT optimisation and quantisation to hit frame rate on constrained devices.",
-      "Designed the web (Next.js) and desktop control software operators use to run and monitor the AI systems, so the models ship as a usable product, not a notebook.",
+      "Designed the web (Next.js) and desktop control software operators use to run and monitor the AI systems.",
       "Containerised the full stack with Docker and tuned the pipeline between the models and the interfaces to cut latency in real-time use.",
     ],
   },

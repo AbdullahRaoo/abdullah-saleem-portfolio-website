@@ -117,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           blank the page.
         */}
         <noscript>
-          <style>{`[data-reveal],[data-wire] .wire-line,[data-wire] .wire-node{opacity:1!important;transform:none!important}.ci-name,.ci-role,.ci-det,.ci-erp,.det-box,.det-label{opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important;filter:none!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}.ci-name,.ci-role,.ci-det,.ci-erp,.det-box,.det-label{opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important;filter:none!important}`}</style>
         </noscript>
       </head>
       <body>

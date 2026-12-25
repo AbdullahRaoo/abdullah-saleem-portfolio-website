@@ -167,16 +167,15 @@
     color: var(--color-muted);
   }
 
-  /* Hairline that reads as a wire, not a newspaper rule: it fades at both
-     ends so it never looks like broadsheet furniture. */
-  .wire-rule {
-    background-image: linear-gradient(
-      to right,
-      transparent,
-      var(--color-line) 12%,
-      var(--color-line) 88%,
-      transparent
-    );
+  /* Every section heading on the home page. One size, no label above it. */
+  .section-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    line-height: 1.12;
+    color: var(--color-text);
+    text-wrap: balance;
   }
 
   /* Theme-driven screenshot treatment. See the --media-* tokens above. */
@@ -361,8 +360,7 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Scroll reveal. One fade-and-rise for blocks, one draw-and-settle for the section
-   wire. The elements start hidden and `data-in` is added by useInView the first time
+   Scroll reveal. One fade-and-rise for blocks. The elements start hidden and `data-in` is added by useInView the first time
    they scroll into view. Plain CSS transitions: no animation library on the page.
    The <noscript> rule in layout.tsx shows everything if JavaScript never runs.
 --------------------------------------------------------------------------- */
@@ -379,33 +377,8 @@
   transform: none;
 }
 
-[data-wire] .wire-line {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.9s ease-in-out;
-}
-
-[data-wire] .wire-node {
-  opacity: 0;
-  transform: scale(0.4);
-  transition:
-    opacity 0.35s ease-out 0.75s,
-    transform 0.35s ease-out 0.75s;
-}
-
-[data-wire][data-in] .wire-line {
-  transform: none;
-}
-
-[data-wire][data-in] .wire-node {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal],
-  [data-wire] .wire-line,
-  [data-wire] .wire-node {
+  [data-reveal] {
     opacity: 1;
     transform: none;
     transition: none;

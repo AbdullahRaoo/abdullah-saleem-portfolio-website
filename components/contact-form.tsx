@@ -97,7 +97,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="cf-message" className="mb-1.5 block text-[13px] font-semibold text-text">
-          What are you building?
+          Message
         </label>
         <textarea id="cf-message" name="message" rows={4} required className={field} />
       </div>

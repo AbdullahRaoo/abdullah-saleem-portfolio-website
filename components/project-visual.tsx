@@ -16,26 +16,29 @@ export function ProjectVisual({
   project,
   priority = false,
   whole = false,
+  wide = false,
 }: {
   project: Project;
   /** True for a lead image that is above the fold; cards below it stay low priority. */
   priority?: boolean;
   /** Show the entire picture at its own shape instead of filling a 16:10 card. */
   whole?: boolean;
+  /** The lead rows show a larger picture. */
+  wide?: boolean;
 }) {
   if (project.media.kind === "image") {
     const { src, focus, fit } = project.media;
     const contain = whole || fit === "contain";
     return (
       <div
-        className={`relative w-full overflow-hidden bg-ink ${whole ? "" : "aspect-[16/10] border-b border-line"}`}
+        className={`relative w-full overflow-hidden bg-ink ${whole ? "" : "aspect-[16/10] rounded-lg border border-line"}`}
         style={whole ? { aspectRatio: `${src.width} / ${src.height}` } : undefined}
       >
         <Image
           src={src}
           alt={project.media.alt}
           fill
-          sizes="(min-width: 768px) 46vw, 92vw"
+          sizes={wide ? "(min-width: 1024px) 720px, 85vw" : "(min-width: 768px) 46vw, 85vw"}
           priority={priority}
           // A card is below the fold on first load. Low priority keeps it from sharing
           // bandwidth with the portrait, which is the page's Largest Contentful Paint.
@@ -50,7 +53,7 @@ export function ProjectVisual({
 
   const steps = project.media.steps;
   return (
-    <div className="cv-panel relative flex aspect-[16/10] w-full flex-col justify-between gap-4 overflow-hidden border-b border-line p-6">
+    <div className="cv-panel relative flex aspect-[16/10] w-full flex-col justify-between gap-4 overflow-hidden rounded-lg border border-line p-6">
       <p className="text-[13px] font-medium text-muted">How it works</p>
 
       <ol className="relative flex flex-col gap-2">

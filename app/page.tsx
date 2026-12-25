@@ -8,7 +8,6 @@ import { Footer } from "@/components/sections/footer";
 import { Hero } from "@/components/sections/hero";
 import { Intro } from "@/components/sections/intro";
 import { Testimonials } from "@/components/sections/testimonials";
-import { TrustStrip } from "@/components/sections/trust-strip";
 import { Work } from "@/components/sections/work";
 import { Writing } from "@/components/sections/writing";
 import { homeGraph } from "@/lib/schema";
@@ -23,10 +22,9 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Intro />
-        <TrustStrip />
         <Work />
-        <Testimonials />
         <Experience />
+        <Testimonials />
         <Capabilities />
         <Writing />
         <About />

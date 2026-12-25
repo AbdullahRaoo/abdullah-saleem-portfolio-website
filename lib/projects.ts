@@ -17,7 +17,7 @@ import nhShot from "@/public/projects/nh-podologo/shot.webp";
 import ppeAnalytics from "@/public/projects/ppe-monitoring/analytics.webp";
 import ppeDashboard from "@/public/projects/ppe-monitoring/dashboard.webp";
 import ppeDetection from "@/public/projects/ppe-monitoring/detection.webp";
-import ppeSiteFeed from "@/public/projects/ppe-monitoring/site-feed.webp";
+import ppeSiteFeed from "@/public/projects/ppe-monitoring/site-feed-crop.webp";
 import ppeSites from "@/public/projects/ppe-monitoring/sites.webp";
 import palazzoShot from "@/public/projects/palazzo-del-benessere/shot.webp";
 import realCheckout from "@/public/projects/realroyal/app-checkout.webp";
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     built:
       "I rebuilt it in code on Next.js and PostgreSQL, self-hosted: Instagram-style @handle profiles, wishlists filled from 42 Colombian stores or any link, a browser extension to add items while shopping, Wompi payments with an admin-editable fee, cash gifts through Bancolombia and Nequi, an order queue with tracking for both sides, an encrypted payout ledger, and Spanish and English throughout.",
     outcome:
-      "Live at realroyal.co. Creators share one link, fans gift from stores they already know, and identity protection is built into the data model rather than promised in the terms.",
+      "Live at realroyal.co. Creators share one link, fans gift from stores they already know, and the data model keeps names and addresses hidden from the other side.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Wompi", "Docker"],
     media: {
       kind: "image",
@@ -245,17 +245,16 @@ export const projects: Project[] = [
     // TODO(abdullah): swap for a hard number once a client clears it (sites
     // live, cameras running, detection accuracy on their footage). The figures
     // inside the dashboard screenshots are seeded demo data, not claims.
-    metric: { value: "Multi-site", label: "live compliance monitoring" },
     problem:
       "PPE compliance on an industrial site is checked by a supervisor walking around with a clipboard. It is intermittent by definition, it produces no record worth auditing, and the violation nobody saw is the one that ends in an incident report.",
     built:
       "Two halves, both mine. The vision side detects people and classifies PPE per worker from the site camera feed, flagging Hardhat against No-Hardhat frame by frame. The platform side is the product around it: a Next.js dashboard with per-site compliance rates, weekly trends, a live monitoring wall, a violation log, and user management with roles, so a safety lead runs it without ever seeing a model.",
     outcome:
-      "Compliance stops being a clipboard round and becomes a number the safety team can watch, per site, with every violation timestamped and logged instead of missed.",
+      "The safety team sees a compliance rate for each site, and every violation is timestamped and logged.",
     lessons: [
-      "Accuracy is only half the question. The other half is what the system does in the second it is wrong.",
+      "Plan for the second the model is wrong: what the system does then matters as much as accuracy.",
       "One picture should never decide: follow the same person over several frames, then raise the alarm.",
-      "The hard case is not the missing helmet. It is the helmet in the hand, or beside the head.",
+      "The hardest case is a helmet held in the hand, or resting beside the head.",
     ],
     writing: ["one-frame-should-never-raise-the-alarm"],
     stack: ["YOLO", "PyTorch", "OpenCV", "Next.js", "TypeScript", "Recharts"],
@@ -305,7 +304,7 @@ export const projects: Project[] = [
     metaDescription:
       "Case study: an overhead camera that measures garments in centimetres in seconds, deployed on a live factory floor, with a QC dashboard and cloud platform.",
     whatItIs:
-      "A camera station that measures garments in centimetres in seconds, so quality control stops being slow, manual guesswork.",
+      "A camera station that measures garments in centimetres in seconds, replacing the tape measure at quality control.",
     metric: { value: "1.2 min to 10 s", label: "to measure one garment, on a live production floor" },
     problem:
       "Garment quality control meant an inspector with a tape measure checking every point by hand. It was slow and tiring, and two people often got slightly different numbers, so managers had no objective record of where defects clustered.",
@@ -316,7 +315,7 @@ export const projects: Project[] = [
     lessons: [
       "Factory lighting, wrinkled fabric and dark colours are much harder than a clean dataset.",
       "Operators need a simple interface more than they need a clever model.",
-      "The real test is speed: it has to keep up with the line.",
+      "It has to keep up with the line, so speed decides whether it gets used.",
     ],
     writing: ["garment-measurement-factory-floor"],
     stack: ["OpenCV", "Python", "Laravel", "MySQL", "Windows EXE"],
@@ -340,7 +339,6 @@ export const projects: Project[] = [
       "Put any garment on any model photo, keeping pose, lighting and body shape, without a new photoshoot for every product.",
     // TODO(abdullah): add a real metric (render time, or conversion lift if a
     // client shares it). The sample renders are real output from the system.
-    metric: { value: "No reshoot", label: "needed per product" },
     problem:
       "Showing every product on a model meant a photoshoot per item, and a product photo alone does not answer how a garment sits on a body.",
     built:
@@ -385,7 +383,6 @@ export const projects: Project[] = [
       "A search-and-rescue drone that finds people from the air and decides on board, in real time, instead of streaming video to a server. It flew on a real drone, where it detected and followed a person.",
     // TODO(abdullah): add the on-aircraft frame rate. The 81.8 FPS in the gallery is
     // the simulation run, so it is captioned as such rather than used as the headline.
-    metric: { value: "On board", label: "detection on a Raspberry Pi, no cloud, no GPU" },
     problem:
       "In a disaster the first hours decide who makes it. Ground teams are slow over flooded or hazardous terrain, and flying a drone by hand ties up a skilled operator per aircraft. Compute and the radio link are both limited, so detection has to run on the aircraft.",
     built:
@@ -555,7 +552,6 @@ export const projects: Project[] = [
       "A private AI assistant that runs on a computer in your office, answers from your own files with the page cited, and keeps working without the internet.",
     whatItIs:
       "A ChatGPT-style assistant that runs on a server in your own office, so contracts, client lists and code never leave the building.",
-    metric: { value: "On-premise", label: "your data stays on your own hardware" },
     problem:
       "Every prompt typed into a public chatbot is a copy of your data on someone else's servers. Staff paste contracts, client details and code into personal accounts every day, usually without telling anyone, and the official alternative is a business plan billed per seat, every month, with the data still leaving the network.",
     built:
@@ -584,7 +580,6 @@ export const projects: Project[] = [
       "Case study: a small camera that recognises every card on the table in real time on a Raspberry Pi, checks it may be played, and drives a phone app that shows whose turn it is.",
     whatItIs:
       "A small camera watches the card game on your table, checks every card, and an app on your phone shows whose turn it is.",
-    metric: { value: "Real time", label: "on a Raspberry Pi at the table" },
     problem: "In a fast card game people lose track of whose turn it is, and a wrong card is easy to miss.",
     built:
       "Camera software that recognises each card, front and back, and checks whether it may be played. It runs on a Raspberry Pi, a computer the size of a bank card, next to the table, and a phone app shows the game and whose turn it is.",
@@ -666,7 +661,6 @@ export const projects: Project[] = [
     year: "2025",
     whatItIs:
       "A daily animation news site, rebuilt with a fast modern front end over the publisher's existing backend.",
-    metric: { value: "Daily", label: "publishing, no rebuild step" },
     problem:
       "A global animation news outlet published daily on a legacy PHP stack. The front end was slow to update, dated to read, and every change risked the editorial workflow.",
     built:
@@ -951,11 +945,11 @@ const publishable = projects.filter((p) => !p.draft);
  * stays prominent, but it no longer implies the whole practice is cameras.
  */
 const FEATURED_ORDER = [
-  "magicqc",
   "realroyal",
   "ppe-monitoring",
-  "fenix-brokers",
+  "magicqc",
   "uav-sar",
+  "fenix-brokers",
   "soyyo",
   "hsm-lead-routing",
   "animated-film-network",

@@ -40,7 +40,6 @@ export const testimonials: Testimonial[] = [
     project: "uno-whos-turn",
     company: "The maker of a card game app",
     author: "Creator",
-    featured: true,
     quote:
       "Our app uses computer vision to detect Uno cards front and back, no more cheating. It validates every card and tracks whose turn it is. They deployed the vision engine on Raspberry Pi and built a companion mobile app, all running smoothly in real time.",
   },
@@ -64,7 +63,6 @@ export const testimonials: Testimonial[] = [
     project: "canasta-shop",
     company: "La Canasta Shop",
     author: "Management",
-    featured: true,
     quote:
       "They helped us bring our authentic Spanish espadrilles to a global audience. Since launch, our online sales have grown significantly, letting us ship our handmade footwear to customers across the European Union.",
   },
@@ -72,7 +70,6 @@ export const testimonials: Testimonial[] = [
     project: "trans-las-gavias",
     company: "Trans Las Gavias",
     author: "Management",
-    featured: true,
     quote:
       "Our construction and renovation business needed a website that builds confidence, and they delivered. We've seen a great increase in quality leads from homeowners looking for reliable, guaranteed work.",
   },

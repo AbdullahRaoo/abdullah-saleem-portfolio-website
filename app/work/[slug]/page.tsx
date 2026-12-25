@@ -8,7 +8,7 @@ import { FloatingNav } from "@/components/nav";
 import { ProjectVisual } from "@/components/project-visual";
 import { Footer } from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
-import { allWork, getProject } from "@/lib/projects";
+import { allWork, getProject, groupOf } from "@/lib/projects";
 import { projectGraph } from "@/lib/schema";
 import { mailto, site } from "@/lib/site";
 import { testimonialFor } from "@/lib/testimonials";
@@ -47,8 +47,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 function Block({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="border-t border-line pt-6">
-      <h2 className="eyebrow">{label}</h2>
+    <div className="pt-2">
+      <h2 className="font-display text-2xl leading-tight text-text">{label}</h2>
       <p className="mt-3 text-[16px] leading-relaxed text-muted">{children}</p>
     </div>
   );
@@ -57,8 +57,8 @@ function Block({ label, children }: { label: string; children: React.ReactNode }
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <dt className="eyebrow">{label}</dt>
-      <dd className="mt-2 text-[14px] leading-snug text-text/90">{children}</dd>
+      <dt className="text-[15px] text-muted">{label}</dt>
+      <dd className="mt-1 text-[15px] font-medium leading-snug text-text">{children}</dd>
     </div>
   );
 }
@@ -69,7 +69,12 @@ export default async function ProjectPage({ params }: Params) {
   if (!project) notFound();
 
   const testimonial = testimonialFor(project.slug);
-  const others = allWork.filter((p) => p.slug !== project.slug).slice(0, 3);
+  // Same kind of work first, so a visitor who came for vision sees more vision.
+  const group = groupOf(project);
+  const others = allWork
+    .filter((p) => p.slug !== project.slug)
+    .sort((a, b) => Number(groupOf(b) === group) - Number(groupOf(a) === group))
+    .slice(0, 3);
   const articles = (project.writing ?? [])
     .map((s) => getArticle(s))
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
@@ -108,15 +113,32 @@ export default async function ProjectPage({ params }: Params) {
         </h1>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-text/90">{project.whatItIs}</p>
 
-        {project.role || project.client || project.kind ? (
-          <dl className="mt-7 grid gap-x-8 gap-y-5 border-y border-line py-5 sm:grid-cols-2 lg:grid-cols-3">
-            {project.role ? <Fact label="My role">{project.role}</Fact> : null}
-            {project.client ? <Fact label="Built for">{project.client}</Fact> : null}
-            {project.kind === "product" ? (
-              <Fact label="Type">A product I built and run myself</Fact>
-            ) : null}
-          </dl>
+        {links.length ? (
+          <ul className="mt-5 flex flex-wrap gap-x-6">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="-my-1 inline-block py-2.5 text-[16px] font-medium text-text underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-text"
+                >
+                  {l.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         ) : null}
+
+        <dl className="mt-7 grid gap-x-8 gap-y-5 border-y border-line py-6 sm:grid-cols-2">
+          {project.role ? <Fact label="My role">{project.role}</Fact> : null}
+          {project.client ? <Fact label="Built for">{project.client}</Fact> : null}
+          {project.kind === "product" ? (
+            <Fact label="Type">A product I built and run myself</Fact>
+          ) : null}
+          <Fact label="Built with">{project.stack.join(", ")}</Fact>
+        </dl>
 
         <div className="mt-9 overflow-hidden rounded-xl border border-line bg-surface">
           <ProjectVisual project={project} priority whole />
@@ -132,14 +154,27 @@ export default async function ProjectPage({ params }: Params) {
           </p>
         ) : null}
 
-        <div className="mt-10 flex flex-col gap-8">
+        <div className="mt-12 flex flex-col gap-10">
           <Block label="The problem">{project.problem}</Block>
           <Block label="What I built">{project.built}</Block>
           <Block label="The outcome">{project.outcome}</Block>
 
+          {testimonial ? (
+            <figure className="border-y border-line py-8">
+              <h2 className="sr-only">What the client said</h2>
+              <blockquote className="font-display text-pretty text-[1.4rem] font-medium! leading-[1.32] text-text">
+                &ldquo;{testimonial.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-4 text-[15px] text-muted">
+                <span className="font-medium text-text">{testimonial.company}</span>,{" "}
+                {testimonial.author.toLowerCase()}
+              </figcaption>
+            </figure>
+          ) : null}
+
           {project.lessons?.length ? (
-            <div className="border-t border-line pt-6">
-              <h2 className="eyebrow">What I learned</h2>
+            <div className="pt-2">
+              <h2 className="font-display text-2xl leading-tight text-text">What I learned</h2>
               <ul className="mt-3 list-disc space-y-2 pl-5 text-[16px] leading-relaxed text-muted marker:text-line">
                 {project.lessons.map((l) => (
                   <li key={l}>{l}</li>
@@ -149,8 +184,8 @@ export default async function ProjectPage({ params }: Params) {
           ) : null}
 
           {project.gallery?.length ? (
-            <div className="border-t border-line pt-6">
-              <h2 className="eyebrow">Inside it</h2>
+            <div className="pt-2">
+              <h2 className="font-display text-2xl leading-tight text-text">Screens</h2>
               <div className="mt-5 flex flex-col gap-8">
                 {project.gallery.map((shot) => (
                   <figure key={shot.caption}>
@@ -176,56 +211,9 @@ export default async function ProjectPage({ params }: Params) {
             </div>
           ) : null}
 
-          <div className="border-t border-line pt-6">
-            <h2 className="eyebrow">Stack</h2>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {project.stack.map((tech) => (
-                <li
-                  key={tech}
-                  className="rounded-md border border-line bg-surface px-2.5 py-1 text-[13px] font-medium text-muted"
-                >
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {testimonial ? (
-            <figure className="border-t border-line pt-6">
-              <h2 className="eyebrow">What the client said</h2>
-              <blockquote className="mt-3 border-l-2 border-primary/50 pl-4 text-[16px] leading-relaxed text-text/90">
-                {testimonial.quote}
-              </blockquote>
-              <figcaption className="mt-3 pl-4 text-[13px] text-muted">
-                {testimonial.company}, {testimonial.author}
-              </figcaption>
-            </figure>
-          ) : null}
-
-          {links.length ? (
-            <div className="border-t border-line pt-6">
-              <h2 className="eyebrow">See it</h2>
-              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-                {links.map((l) => (
-                  <li key={l.href}>
-                    <a
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="-my-2 inline-block py-3 text-[15px] font-semibold text-signal-strong underline underline-offset-4"
-                    >
-                      {l.label} <span aria-hidden="true">&#8599;</span>
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
           {articles.length ? (
-            <div className="border-t border-line pt-6">
-              <h2 className="eyebrow">Go deeper</h2>
+            <div className="pt-2">
+              <h2 className="font-display text-2xl leading-tight text-text">I wrote about this</h2>
               <ul className="mt-3 flex flex-col gap-1">
                 {articles.map((a) => (
                   <li key={a.slug}>
@@ -243,10 +231,10 @@ export default async function ProjectPage({ params }: Params) {
         </div>
 
         {/* Next actions */}
-        <div className="mt-16 rounded-xl border border-line bg-surface p-7 sm:p-9">
+        <div className="mt-16 border-t border-line pt-10">
           <h2 className="font-display text-2xl font-bold text-text">Working on something like this?</h2>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted">
-            Tell me what you are trying to build. I will tell you honestly whether it is worth doing.
+            Tell me what you are trying to build. I usually reply within a day.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Button href={mailto()}>{site.cta.label}</Button>
@@ -258,15 +246,15 @@ export default async function ProjectPage({ params }: Params) {
 
         {others.length > 0 ? (
           <div className="mt-16 border-t border-line pt-8">
-            <h2 className="eyebrow">More work</h2>
-            <ul className="mt-4 flex flex-col gap-3">
+            <h2 className="font-display text-2xl leading-tight text-text">More work</h2>
+            <ul className="mt-4 divide-y divide-line border-y border-line">
               {others.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/work/${p.slug}`}
-                    className="group flex items-baseline justify-between gap-4 rounded-lg border border-line bg-surface px-4 py-3 transition-colors hover:border-primary/40"
+                    className="group flex items-baseline justify-between gap-4 py-4"
                   >
-                    <span className="font-display text-[17px] font-bold text-text">{p.name}</span>
+                    <span className="font-display text-[17px] font-bold text-text decoration-2 underline-offset-4 group-hover:underline">{p.name}</span>
                     <span className="shrink-0 text-[13px] text-muted">{p.discipline}</span>
                   </Link>
                 </li>

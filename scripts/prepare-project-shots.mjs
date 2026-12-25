@@ -36,7 +36,7 @@ const W1600 = { width: 1600 };
 /** [source, destination, options] */
 const JOBS = [
   // ---- PPE Monitoring (faces blurred in the studio copies)
-  [`${STUDIO}/ppe-monitoring/site-feed-private.webp`, "ppe-monitoring/site-feed.webp", W1600],
+  [`${STUDIO}/ppe-monitoring/site-feed-private.webp`, "ppe-monitoring/site-feed-crop.webp", { crop: { left: 200, top: 112, width: 1130, height: 706 }, width: 1130 }],
   [`${STUDIO}/ppe-monitoring/detection-private.webp`, "ppe-monitoring/detection.webp", W1600],
   [`${STUDIO}/ppe-monitoring/dashboard.webp`, "ppe-monitoring/dashboard.webp", W1600],
   [`${STUDIO}/ppe-monitoring/sites.webp`, "ppe-monitoring/sites.webp", W1600],

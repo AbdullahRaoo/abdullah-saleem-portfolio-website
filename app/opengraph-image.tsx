@@ -8,7 +8,7 @@ export const contentType = ogContentType;
 export default function OpengraphImage() {
   return ogCard({
     kicker: "Full-Stack Developer / Computer Vision Engineer",
-    title: "I build the software a business",
-    accent: "actually runs on.",
+    title: "I build web platforms and",
+    accent: "computer vision systems.",
   });
 }

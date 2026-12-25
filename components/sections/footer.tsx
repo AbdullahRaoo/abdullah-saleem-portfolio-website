@@ -30,8 +30,7 @@ export function Footer() {
               {site.name}
             </p>
             <p className="mt-4 max-w-xs text-[15px] leading-relaxed text-muted">
-              Full-stack software a business runs on, and the computer vision inside it when a
-              product needs to see.
+              Full-stack developer and computer vision engineer in Islamabad, working remotely.
             </p>
             <div className="mt-6">
               <Button href={mailto()}>{site.cta.label}</Button>
@@ -39,7 +38,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer">
-            <p className="eyebrow">Navigate</p>
+            <p className="text-[15px] text-muted">Pages</p>
             <ul className="mt-4 flex flex-col gap-3">
               {[
                 ...site.nav,
@@ -49,7 +48,7 @@ export function Footer() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className="-my-3 inline-block py-3 text-[14px] font-medium text-muted transition-colors hover:text-text"
+                    className="-my-3 inline-block py-3 text-[15px] font-medium text-text decoration-2 underline-offset-4 hover:underline"
                   >
                     {item.label}
                   </a>
@@ -59,7 +58,7 @@ export function Footer() {
           </nav>
 
           <div>
-            <p className="eyebrow">Connect</p>
+            <p className="text-[15px] text-muted">Profiles</p>
             <ul className="mt-4 flex flex-col gap-3">
               {socialLinks().map((link) => (
                 <li key={link.label}>
@@ -67,7 +66,7 @@ export function Footer() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="-my-3 inline-block py-3 text-[14px] font-medium text-muted transition-colors hover:text-text"
+                    className="-my-3 inline-block py-3 text-[15px] font-medium text-text decoration-2 underline-offset-4 hover:underline"
                   >
                     {link.label}
                     <span className="sr-only">(opens in a new tab)</span>

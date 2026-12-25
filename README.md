@@ -22,7 +22,7 @@ Do not run `npm run build` while `npm run dev` is live. They share `.next/` and 
 
 | Route | What it is |
 |---|---|
-| `/` | Cinematic hero, intro and availability, selected work, client feedback, experience, capabilities, writing, about, contact |
+| `/` | Cinematic hero, intro and availability, selected work, experience, client feedback, tools, writing, about, contact |
 | `/work`, `/work/[slug]` | Every project, grouped; a case study for each (role, problem, build, outcome, what I learned, links) |
 | `/writing`, `/writing/[slug]` | Short technical write-ups from real projects |
 | `/hire` | What I build, how a project runs, and the questions a client asks |
@@ -38,7 +38,7 @@ Do not run `npm run build` while `npm run dev` is live. They share `.next/` and 
 | `lib/experience.ts` | Work history, education, awards, skills. Feeds the home timeline, `/resume` and the PDF |
 | `lib/writing.ts` | The articles |
 | `lib/testimonials.ts` | Client quotes, verbatim, keyed to the project they back |
-| `lib/capabilities.ts` | The three capability lanes |
+| `lib/capabilities.ts` | Tools, each tied to the projects that used it |
 | `lib/schema.ts` | Structured data (Person, WebSite, ProfilePage, CreativeWork, BlogPosting) and `contentUpdated` |
 
 Every headline metric is either a hard number or a truthful qualitative label. Where a real number exists but is not in hand, the headline stays qualitative and a `TODO` marks it. Pictures that are sample output or demo data say so in their caption. Nothing is invented. Products I built myself are marked `kind: "product"` and never carry client results.

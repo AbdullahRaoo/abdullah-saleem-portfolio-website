@@ -4,19 +4,15 @@ import { allWork } from "@/lib/projects";
 export const documentedWork = allWork.length;
 
 /**
- * The stat strip under the hero.
+ * The results under the introduction. Each one links to the project it came
+ * from. Client-reported or measured only; an adjective is not a result.
  *
- * Honest framing: ~4 years building software, ~3 of those focused on computer
- * vision. Full-stack leads because most of the shipped work is full-stack.
- *
- * The 120+ is Abdullah's career total across solo and agency work. The site
- * documents a subset of those as case studies, so `documentedWork` is exported
- * separately and /work says plainly that it is a selection. The two numbers
- * sitting near each other should never read as a contradiction.
+ * The 120+ is Abdullah's career total across solo and team work. The site
+ * documents a subset, and /work says so.
  */
-export const stats = [
-  { value: "4+", label: "Yrs full-stack" },
-  { value: "3+", label: "Yrs computer vision" },
-  { value: "120+", label: "Projects shipped" },
-  { value: String(documentedWork), label: "Case studies here" },
+export const results = [
+  { value: "10 seconds", label: "to measure a garment, down from 1.2 minutes", source: "MagicQC", href: "/work/magicqc" },
+  { value: "+50%", label: "client inquiries, two months after launch", source: "Fenix Brokers", href: "/work/fenix-brokers" },
+  { value: "+45%", label: "organic traffic, reported by the client", source: "SEO automation", href: "/work/seo-automation-engine" },
+  { value: "120+", label: "projects delivered, alone and in teams", source: `${documentedWork} written up`, href: "/work" },
 ] as const;

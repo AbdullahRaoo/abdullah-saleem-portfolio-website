@@ -1,44 +1,39 @@
+import Link from "next/link";
+
 import { ProjectCard } from "@/components/project-card";
-import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
-import { SectionWire } from "@/components/ui/section-wire";
 import { allWork, selectedWork } from "@/lib/projects";
 
 /**
- * Selected Work: the featured case studies, each opening its own page. The
+ * Selected work: the featured case studies, each opening its own page. The
  * rest of the archive lives on /work.
  *
- * The first two (one camera system, one platform) get a full-width row each, so the
- * page has a clear lead instead of eight equal boxes.
+ * The first two (one camera system, one platform) get a full-width row each, so
+ * the page has a clear lead instead of eight equal boxes.
  *
- * Below `md` the cards become a native scroll-snap row instead of a stack.
- * Stacked, eight cards were 5,185px of phone scrolling before the visitor
- * reached anything else. Each card is 85% wide so the next one visibly peeks
- * in, which is the swipe affordance, backed by a one-line hint. There is no
- * JS carousel: it is overflow + snap, so momentum, accessibility and keyboard
- * focus (tabbing to a card scrolls it into view) all come from the browser.
+ * Below `md` the projects become a native scroll-snap row instead of a stack.
+ * Stacked, eight of them were 5,185px of phone scrolling before the visitor
+ * reached anything else. Each is 85% wide so the next one visibly peeks in.
+ * There is no JS carousel: momentum, accessibility and keyboard focus all come
+ * from the browser.
  */
 export function Work() {
-  const rest = allWork.length - selectedWork.length;
-
   return (
-    <section id="work" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-16 sm:px-8 sm:py-28">
-      <SectionWire label="Selected work" />
-
-      <Reveal>
-        <h2 className="font-display mt-10 max-w-2xl text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-tight text-text">
-          Software that went into production and stayed there.
-        </h2>
-      </Reveal>
-
-      <p className="mt-3 text-[14px] text-muted md:hidden">
-        {selectedWork.length} projects. Swipe to browse.
-      </p>
+    <section id="work" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-14 sm:px-8 sm:py-20">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+        <h2 className="section-title">Selected work</h2>
+        <Link
+          href="/work"
+          className="-my-2.5 py-2.5 text-[15px] font-medium text-text underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-text"
+        >
+          All {allWork.length} case studies
+        </Link>
+      </div>
 
       <Reveal>
         <ul
           aria-label="Selected projects"
-          className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
+          className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 md:mx-0 md:mt-10 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-16 md:overflow-visible md:px-0 md:pb-0"
         >
           {selectedWork.map((project, i) => (
             <li
@@ -49,19 +44,6 @@ export function Work() {
             </li>
           ))}
         </ul>
-      </Reveal>
-
-      <Reveal>
-        <div className="mt-10 flex flex-col items-center gap-4 text-center sm:mt-14">
-          <Button href="/work" variant="ghost">
-            See all projects
-          </Button>
-          {rest > 0 ? (
-            <p className="text-[14px] text-muted">
-              {rest} more in the archive: e-commerce, business sites and internal platforms.
-            </p>
-          ) : null}
-        </div>
       </Reveal>
     </section>
   );
