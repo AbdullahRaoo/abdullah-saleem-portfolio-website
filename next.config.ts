@@ -17,6 +17,14 @@ const nextConfig: NextConfig = {
         destination: "https://abdullahsaleem.dev/:path",
         permanent: true,
       },
+      // The old Vercel address served a full copy of the site. Preview
+      // deployments use other hosts, so they are not affected.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "abdullah-saleem-portfolio-website.vercel.app" }],
+        destination: "https://abdullahsaleem.dev/:path*",
+        permanent: true,
+      },
     ];
   },
 
