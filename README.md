@@ -69,7 +69,7 @@ Every page is prerendered; the only server route is `POST /api/contact`.
    - `CONTACT_FROM` once a sender domain is verified on Resend.
 
    Redeploy after adding either one.
-3. **Domain** (Project, Settings, Domains): add `abdullahsaleem.dev` and `www.abdullahsaleem.dev`, set the bare domain as the primary host and redirect `www` to it (308). `site.url` in `lib/site.ts` is `https://abdullahsaleem.dev` and drives canonical tags, OG URLs, `robots.txt`, the sitemap and structured data. If the canonical host ever changes, change that line too.
+3. **Domain** (Project, Settings, Domains): add `abdullahsaleem.dev` and `www.abdullahsaleem.dev`, both as Production. `next.config.ts` redirects `www` to the bare domain (308). `site.url` in `lib/site.ts` is `https://abdullahsaleem.dev` and drives canonical tags, OG URLs, `robots.txt`, the sitemap and structured data. If the canonical host ever changes, change that line too.
 4. **Analytics** (Project, Analytics, Enable). `@vercel/analytics` is already in the layout and does nothing until this is switched on. Locally it logs a 404 for `/_vercel/insights/script.js`; that is expected.
 5. **Search**: verify the property in Google Search Console and Bing Webmaster Tools, then submit `https://abdullahsaleem.dev/sitemap.xml`.
 

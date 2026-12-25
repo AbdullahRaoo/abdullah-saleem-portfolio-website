@@ -12,7 +12,7 @@ export const site = {
    * The canonical host, and the one value that decides what goes in the
    * canonical tags, OG URLs, robots.txt and the sitemap.
    *
-   * The bare domain. In Vercel, www redirects (308) to it. If that is ever
+   * The bare domain. next.config.ts redirects www (308) to it. If that is ever
    * reversed, this line has to move with it, or every canonical tag points at a
    * URL that redirects.
    */
