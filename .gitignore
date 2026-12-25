@@ -10,3 +10,6 @@ npm-debug.log*
 .vercel
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Internal planning notes, kept on disk but not published
+personal-portfolio-brief.md

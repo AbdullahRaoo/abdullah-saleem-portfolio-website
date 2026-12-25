@@ -1,6 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+
+import { useInView } from "@/components/ui/use-in-view";
 
 /**
  * The wire motif, reused as a section divider. It draws left-to-right as you
@@ -8,46 +10,21 @@ import { motion, useReducedMotion } from "framer-motion";
  *
  * Built from a scaled div rather than an SVG path so the node stays perfectly
  * round at any viewport width (a stretched viewBox would oval it). The node is
- * muted, never amber: dividers are structure, not action.
+ * muted, never amber: dividers are structure, not action. The drawing is CSS
+ * (`[data-wire]` in globals.css), triggered by the same observer as every other
+ * reveal on the page.
  */
 export function SectionWire({ label }: { label?: string }) {
-  const reduced = useReducedMotion();
-
-  const line = (
-    <div className="wire-rule h-px w-full origin-left" aria-hidden="true" />
-  );
+  const ref = useRef<HTMLDivElement>(null);
+  useInView(ref, 40);
 
   return (
-    <div className="relative flex items-center gap-4 py-2" aria-hidden="true">
-      {reduced ? (
-        line
-      ) : (
-        <motion.div
-          data-reveal=""
-          className="wire-rule h-px w-full origin-left"
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.9, ease: "easeInOut" }}
-        />
-      )}
+    <div ref={ref} data-wire="" className="relative flex items-center gap-4 py-2" aria-hidden="true">
+      <div className="wire-rule wire-line h-px w-full" />
 
-      {label ? (
-        <span className="eyebrow shrink-0 whitespace-nowrap">{label}</span>
-      ) : null}
+      {label ? <span className="eyebrow shrink-0 whitespace-nowrap">{label}</span> : null}
 
-      {reduced ? (
-        <span className="size-1.5 shrink-0 rounded-full bg-line" />
-      ) : (
-        <motion.span
-          data-reveal=""
-          className="size-1.5 shrink-0 rounded-full bg-line"
-          initial={{ opacity: 0, scale: 0.4 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.35, delay: 0.75, ease: "easeOut" }}
-        />
-      )}
+      <span className="wire-node size-1.5 shrink-0 rounded-full bg-line" />
     </div>
   );
 }

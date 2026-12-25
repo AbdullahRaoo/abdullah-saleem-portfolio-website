@@ -1,38 +1,77 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { JsonLd } from "@/components/json-ld";
 import { FloatingNav } from "@/components/nav";
 import { ProjectCard } from "@/components/project-card";
 import { Footer } from "@/components/sections/footer";
 import { Reveal } from "@/components/ui/reveal";
-import { allWork } from "@/lib/projects";
-import { documentedWork } from "@/lib/stats";
+import { allWork, groupOf, workGroups } from "@/lib/projects";
+import { breadcrumbs, personId, websiteId } from "@/lib/schema";
 import { site } from "@/lib/site";
+import { documentedWork } from "@/lib/stats";
+
+const title = `Projects: full-stack platforms, computer vision, automation and business sites · ${site.name}`;
+const description =
+  "Case studies from a full-stack developer and computer vision engineer: platforms and SaaS, real-time vision on real hardware, AI agents and automation, and business sites.";
 
 export const metadata: Metadata = {
-  title: `Work · ${site.name}`,
-  description:
-    "Every project: full-stack platforms, business sites and e-commerce, automation, and the computer vision systems, from internal tooling to industrial inspection.",
+  title: { absolute: title },
+  description,
   alternates: { canonical: `${site.url}/work` },
+  openGraph: { title, description, url: `${site.url}/work`, siteName: site.name },
 };
 
 export default function WorkIndexPage() {
+  const groups = workGroups
+    .map((g) => ({ ...g, items: allWork.filter((p) => groupOf(p) === g.id) }))
+    .filter((g) => g.items.length > 0);
+
+  const listSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${site.url}/work#page`,
+        url: `${site.url}/work`,
+        name: "Projects",
+        description,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": personId },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: allWork.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: `${site.url}/work/${p.slug}`,
+            name: p.name,
+          })),
+        },
+      },
+      breadcrumbs([
+        { name: "Home", path: "/" },
+        { name: "Work", path: "/work" },
+      ]),
+    ],
+  };
+
   return (
     <>
+      <JsonLd data={listSchema} />
       <FloatingNav />
 
-      <main id="main" className="mx-auto max-w-6xl px-5 pb-24 pt-24 sm:px-8 sm:pt-28">
-        {/* Header is static, not revealed: a framer-motion `initial` state
-            ships opacity 0 into the server HTML and pushed LCP past 3s here. */}
+      <main id="main" className="mx-auto max-w-6xl px-5 pb-24 pt-14 sm:px-8 sm:pt-28">
+        {/* Header is static, not revealed: a reveal ships opacity 0 into the server
+            HTML, and this block holds the page's LCP text. */}
         <Link
           href="/"
-          className="text-[13px] font-semibold text-muted transition-colors hover:text-text"
+          className="-my-3 inline-block py-3 text-[13px] font-semibold text-muted transition-colors hover:text-text"
         >
           <span aria-hidden="true">&larr;</span> Back home
         </Link>
 
         <h1 className="font-display mt-6 max-w-3xl text-[clamp(2.2rem,5vw,3.6rem)] font-extrabold leading-[1.02] tracking-tight text-text">
-          Everything I have shipped.
+          Work I have shipped.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
           Platforms, business sites and storefronts, the automation between them, and the computer
@@ -40,13 +79,31 @@ export default function WorkIndexPage() {
           what each one is, what it took, and what it changed.
         </p>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {allWork.map((project) => (
-            <Reveal key={project.slug}>
-              <ProjectCard project={project} headingLevel={2} />
-            </Reveal>
+        <nav aria-label="Project groups" className="mt-8 flex flex-wrap gap-2">
+          {groups.map((g) => (
+            <a
+              key={g.id}
+              href={`#${g.id}`}
+              className="inline-flex min-h-11 items-center rounded-full border border-line px-4 text-[13px] font-semibold text-muted transition-colors hover:border-muted hover:text-text"
+            >
+              {g.title} <span className="ml-2 font-normal tabular-nums">{g.items.length}</span>
+            </a>
           ))}
-        </div>
+        </nav>
+
+        {groups.map((g) => (
+          <section key={g.id} id={g.id} className="mt-16 scroll-mt-6">
+            <h2 className="font-display text-2xl font-bold text-text">{g.title}</h2>
+            <p className="mt-2 max-w-2xl text-[15px] text-muted">{g.blurb}</p>
+            <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {g.items.map((project) => (
+                <Reveal key={project.slug}>
+                  <ProjectCard project={project} size={g.id === "sites" ? "compact" : "default"} />
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        ))}
       </main>
 
       <Footer />

@@ -112,7 +112,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-signal px-6 py-3.5 sm:min-h-11 sm:w-auto text-[13px] font-semibold uppercase leading-none tracking-[0.08em] text-signal-ink transition-colors duration-150 hover:bg-signal-hover active:bg-signal-active disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-signal"
+          className="inline-flex min-h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-signal px-6 py-3.5 sm:min-h-11 sm:w-auto text-[15px] font-semibold leading-none text-signal-ink transition-colors duration-150 hover:bg-signal-hover active:bg-signal-active disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-signal"
         >
           {state === "sending" ? "Sending…" : "Send message"}
         </button>

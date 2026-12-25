@@ -7,13 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "photo": "node scripts/prepare-photo.mjs",
-    "photo:cv": "node scripts/prepare-cv-photo.mjs",
-    "shots": "node scripts/prepare-project-shots.mjs"
+    "shots": "node scripts/prepare-project-shots.mjs",
+    "portrait": "python scripts/prepare-portrait.py assets/source/portrait-2026.webp public/portrait-cutout.webp",
+    "cv": "node scripts/build-cv.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
-    "framer-motion": "^12.23.12",
     "gsap": "^3.15.0",
     "next": "^15.5.4",
     "react": "^19.1.1",

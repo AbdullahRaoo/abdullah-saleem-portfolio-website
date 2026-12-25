@@ -12,8 +12,8 @@ export function Intro() {
   return (
     <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-28">
       <Reveal>
-        <p className="eyebrow">Full-Stack Developer &amp; Computer Vision Engineer</p>
-        <h2 className="font-display mt-5 max-w-4xl text-[clamp(2.4rem,5.6vw,4.4rem)] font-extrabold leading-[1.0] tracking-tight text-text">
+        <p className="eyebrow max-sm:hidden">Full-Stack Developer &amp; Computer Vision Engineer</p>
+        <h2 className="font-display max-w-4xl sm:mt-5 text-[clamp(2.4rem,5.6vw,4.4rem)] font-extrabold leading-[1.0] tracking-tight text-text">
           I build the software a business{" "}
           <span className="text-signal-strong">actually runs on</span>.
         </h2>
@@ -24,10 +24,33 @@ export function Intro() {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Button href={mailto()}>{site.cta.label}</Button>
+          {site.resumeUrl ? (
+            <Button href={site.resumeUrl} variant="ghost" download>
+              Download CV
+            </Button>
+          ) : null}
           <Button href="#work" variant="ghost">
             View work
           </Button>
         </div>
+
+        {/* The three facts a recruiter looks for before anything else. */}
+        <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[14px] text-muted">
+          <span className="inline-flex items-center gap-2 font-medium text-text">
+            <span className="size-2 rounded-full bg-[#3ecf8e]" aria-hidden="true" />
+            Open to full-time roles and freelance
+          </span>
+          <span className="text-line" aria-hidden="true">
+            /
+          </span>
+          <span>
+            {site.location.city}, {site.location.country} ({site.location.timezone})
+          </span>
+          <span className="text-line" aria-hidden="true">
+            /
+          </span>
+          <span>Remote worldwide</span>
+        </p>
       </Reveal>
 
       {/* Stat strip */}
@@ -40,7 +63,7 @@ export function Intro() {
                 <span className="font-display block text-3xl font-bold leading-none text-text">
                   {stat.value}
                 </span>
-                <span className="mt-2 block text-[13px] font-medium uppercase tracking-[0.1em] text-muted">
+                <span className="mt-2 block text-[15px] text-muted">
                   {stat.label}
                 </span>
               </dd>

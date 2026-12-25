@@ -50,7 +50,7 @@
 - Real media replaced the schematic placeholders for UAV SAR and Virtual Try-On.
   The UAV "81.8 FPS" is captioned as the simulation run, not promoted to the
   headline metric, because it is not an on-aircraft figure.
-- The try-on source carries a "CROGE Engineering Studio" watermark band. Cropped
+- The try-on source carries a studio watermark band. Cropped
   off in scripts/prepare-project-shots.mjs: it is the agency's mark, and on a
   personal portfolio it reads as someone else's work.
 - Project type gained `gallery?: GalleryShot[]`, rendered only on the case-study
@@ -182,3 +182,47 @@ wordmark looked cut off at the bottom.
   left alone since weight 700 is what was reviewed and approved.
 - Now +0.02em: LA 13.5px, others 20-32px. Font-size vw trimmed 18 -> 17 to
   absorb the extra width; fits with no clipping at 320, 375 and 1440px.
+
+2026-12-24 | Hiring pass: new portrait, six new projects, résumé, writing, hire page, SEO
+Why: the goal is to get hired, so the site was audited as a recruiter, a hiring manager
+(peer engineer), a freelance client and a search engine, using the live site, Google results,
+and Abdullah's own LinkedIn, GitHub and Upwork profiles. What the audit found, in order of cost:
+- No CV, no education, no dated experience anywhere on the site. A recruiter's first pass looks
+  for titles, employers, dates and education, and none were there. Added lib/experience.ts as one
+  source for the home timeline, /resume and a PDF generated from the same markup.
+- Google had indexed ONE page of 21. Search Console was not set up. The site did rank first or
+  second for "Abdullah Saleem full stack developer Islamabad", so the entity is recognised;
+  the case studies were simply invisible.
+- Four profiles told four different stories: LinkedIn led with computer vision, GitHub said "AI
+  Engineer: LLM, RAG", Upwork said "AI Automation Engineer" and was set to private, and the site
+  led with full-stack. The site's order stays as directed (full-stack first); the others need
+  aligning and the replacement copy is in the report.
+- Real, checkable facts were missing from the site: the garment-measurement time went from 1.2
+  minutes to 10 seconds per piece (his own LinkedIn post), the drone has flown for real, a
+  third-place IEEE hackathon, a BS from NUTECH. All added, each from his own published words.
+- The name is common. Google's AI overview blended him with an MSc graduate from Surrey. Added a
+  structured-data graph on two stable ids, sameAs, and /llms.txt that says which one this is.
+Content:
+- Six projects from the studio's portfolio added (Real, Soyyo, AI Coach, AI Receptionist, Private
+  AI, UNO WHOS TURN), plus RentMind and DebugMe from his public repos. Real and Soyyo lead the
+  home page: live, paid-for platforms are the strongest full-stack proof there is.
+- AI Coach pictures are rendered sample outputs, and its cover on the studio site is an AI-made
+  scene. The scene is not used; the outputs are captioned as illustrative. Products built by him
+  are labelled "Product" and carry no client results.
+- Images with identifiable people or another person's username were replaced with the cleaned
+  copies (faces blurred, usernames redacted) rather than the raw captures.
+- Articles are adapted from three LinkedIn posts he wrote. No new claims added.
+Performance (measured, throttled mobile):
+- Removing framer-motion (used only by two reveal wrappers) and moving the hero's two server-
+  rendered panels out of the client bundle took home First Load JS from 204 kB to 149 kB.
+- The name and designation entrance moved from GSAP to CSS. They are the page's largest text, and
+  an entrance that waits for script and hydration had put LCP at ~3.9s. On phones the portrait is
+  now painted from the first frame, which makes IT the LCP (~2.7 to 3.4s). The old, lower number
+  was an artefact: the portrait was hidden until after the measurement window ended.
+- The scan line animated `top`, which scored as layout shift (CLS 0.02). Now transform only: 0.
+- Bricolage is `display: swap` (it carries the identity, and `optional` often never showed it to a
+  first-time visitor on a slow connection); next/font's metric-matched fallback keeps CLS at 0.
+  Hanken stays `optional`: swapping body text measured as a ~400ms layout task.
+- Rejected: content-visibility on the sections below the fold. It would cut initial layout cost
+  but the estimated heights make the nav's anchor jumps land off target.
+- TBT is noisy on a busy machine (190 to 530ms across identical builds); do not over-read one run.

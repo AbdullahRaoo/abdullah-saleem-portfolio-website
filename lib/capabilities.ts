@@ -34,7 +34,7 @@ export const capabilities: Lane[] = [
     id: "automation-deploy",
     title: "Automation & Deployment",
     summary:
-      "The plumbing that removes manual work and keeps things running unattended: inbound-to-CRM pipelines, LLM routing, containers, and the infrastructure underneath.",
-    nodes: ["n8n", "LLM routing", "Docker", "ROS 2", "nginx / Redis", "AWS / Vercel"],
+      "The plumbing that removes manual work and keeps things running unattended: inbound-to-CRM pipelines, WhatsApp and voice agents, private LLM assistants, and the containers and servers underneath.",
+    nodes: ["n8n", "WhatsApp + voice agents", "RAG / private LLMs", "Docker", "Linux / VPS", "Vercel"],
   },
 ];

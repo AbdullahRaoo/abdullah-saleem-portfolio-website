@@ -23,7 +23,15 @@ export const site = {
 
   title: "Abdullah Saleem · Full-Stack Developer & Computer Vision Engineer",
   description:
-    "I build the software a business runs on: ERP and admin platforms, B2B sites, storefronts and the automation between them. And when a product needs to see, I build the computer vision inside it, real-time detection that ships on real hardware.",
+    "Full-stack developer and computer vision engineer in Islamabad. ERP and admin platforms, websites, automation, and real-time vision that ships on real hardware.",
+
+  /** Where I am. Remote work is the norm, so the time zone is stated, not implied. */
+  location: {
+    city: "Islamabad",
+    country: "Pakistan",
+    countryCode: "PK",
+    timezone: "UTC+5",
+  },
 
   /** The one primary action. Same label, same target, every time it appears. */
   cta: {
@@ -33,17 +41,16 @@ export const site = {
 
   /**
    * Portrait, used as the subject of the detection hero and in About. The cut-out
-   * transparent WebP is generated from the source SVG by scripts/prepare-cv-photo.mjs
-   * (`npm run photo:cv`).
+   * transparent WebP is generated from assets/source/portrait-2026.webp by scripts/prepare-portrait.py
+   * (`npm run portrait`).
    */
-  photo: "/abdullah-cv.webp",
+  photo: "/portrait-cutout.webp",
 
   /**
-   * Optional CV/resume. Null hides every "Resume" link on the site (same pattern
-   * as the optional social links). Drop a PDF in /public and set the path.
-   * TODO(abdullah): add e.g. "/abdullah-saleem-cv.pdf".
+   * The downloadable CV. Generated from lib/experience.ts by `npm run cv`, so the PDF
+   * and the /resume page cannot disagree. Set to null to hide every CV link.
    */
-  resumeUrl: null as string | null,
+  resumeUrl: "/abdullah-saleem-cv.pdf" as string | null,
 
   /**
    * Shown beside the contact CTA to reduce hesitation at the moment of action.
@@ -53,14 +60,15 @@ export const site = {
   responseTime: "I usually reply within a day.",
 
   /**
-   * Honest provenance for the client quotes. They were given for work delivered
-   * through the agency, and the site says so rather than implying solo credit.
+   * Honest provenance for the client quotes. Some of this work was delivered with
+   * a team, and the site says so rather than implying solo credit.
    */
   proofNote: "Client feedback on work I delivered, solo and with a team.",
 
   nav: [
     { label: "Work", href: "/#work" },
-    { label: "Capabilities", href: "/#capabilities" },
+    { label: "Experience", href: "/#experience" },
+    { label: "Writing", href: "/writing" },
     { label: "About", href: "/#about" },
   ],
 

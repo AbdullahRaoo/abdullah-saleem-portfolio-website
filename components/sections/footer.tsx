@@ -41,7 +41,11 @@ export function Footer() {
           <nav aria-label="Footer">
             <p className="eyebrow">Navigate</p>
             <ul className="mt-4 flex flex-col gap-3">
-              {site.nav.map((item) => (
+              {[
+                ...site.nav,
+                { label: "Hire me", href: "/hire" },
+                { label: "CV", href: "/resume" },
+              ].map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}

@@ -1,5 +1,8 @@
 import type { StaticImageData } from "next/image";
 
+import aiCoachHeat from "@/public/projects/ai-coach/heat-team.webp";
+import aiCoachPass from "@/public/projects/ai-coach/passnet.webp";
+import aiCoachShots from "@/public/projects/ai-coach/shotmap.webp";
 import afGestionesShot from "@/public/projects/af-gestiones/shot.webp";
 import afnShot from "@/public/projects/animated-film-network/shot.webp";
 import canastaShot from "@/public/projects/canasta-shop/shot.webp";
@@ -17,6 +20,17 @@ import ppeDetection from "@/public/projects/ppe-monitoring/detection.webp";
 import ppeSiteFeed from "@/public/projects/ppe-monitoring/site-feed.webp";
 import ppeSites from "@/public/projects/ppe-monitoring/sites.webp";
 import palazzoShot from "@/public/projects/palazzo-del-benessere/shot.webp";
+import realCheckout from "@/public/projects/realroyal/app-checkout.webp";
+import realDashboard from "@/public/projects/realroyal/app-dashboard.webp";
+import realGifts from "@/public/projects/realroyal/app-gifts.webp";
+import realProfile from "@/public/projects/realroyal/app-profile.webp";
+import realHero from "@/public/projects/realroyal/hero.webp";
+import realHow from "@/public/projects/realroyal/how-it-works.webp";
+import realStores from "@/public/projects/realroyal/stores.webp";
+import soyyoGallery from "@/public/projects/soyyo/gallery.webp";
+import soyyoHero from "@/public/projects/soyyo/hero.webp";
+import soyyoLayouts from "@/public/projects/soyyo/dash-layouts.webp";
+import soyyoPricing from "@/public/projects/soyyo/pricing.webp";
 import transGaviasShot from "@/public/projects/trans-las-gavias/shot.webp";
 import transportesShot from "@/public/projects/transportes-diego/shot.webp";
 import uavGroundStation from "@/public/projects/uav-sar/ground-station.webp";
@@ -24,6 +38,9 @@ import uavMissionMap from "@/public/projects/uav-sar/mission-map.webp";
 import uavSimulation from "@/public/projects/uav-sar/simulation.webp";
 import uavTracking from "@/public/projects/uav-sar/tracking.webp";
 import vanshirShot from "@/public/projects/vanshir/shot.webp";
+import tryOnLinen from "@/public/projects/virtual-try-on/tryon-linen.webp";
+import tryOnPants from "@/public/projects/virtual-try-on/tryon-pants.webp";
+import tryOnShirt from "@/public/projects/virtual-try-on/tryon-shirt.webp";
 import tryOnShot from "@/public/projects/virtual-try-on/try-on.webp";
 
 /**
@@ -36,6 +53,8 @@ import tryOnShot from "@/public/projects/virtual-try-on/try-on.webp";
  * Honesty rule: every headline metric is either a hard number or a truthful
  * qualitative label. Where a real number exists but is not in hand, the
  * headline stays qualitative and a TODO marks what to add. Nothing is invented.
+ * Products I built myself are marked `kind: "product"` and never carry invented
+ * client results; pictures that are sample outputs say so in their caption.
  */
 
 export type NodeRole = "input" | "logic" | "ai" | "output";
@@ -51,6 +70,8 @@ export type Media =
       src: StaticImageData;
       alt: string;
       focus?: "top" | "center";
+      /** Show the whole picture on a card, for strips that lose their meaning cropped. */
+      fit?: "contain";
     }
   | { kind: "schematic"; steps: SchematicStep[]; caption: string };
 
@@ -62,14 +83,27 @@ export type GalleryShot = {
   caption: string;
 };
 
+export type ProjectLink = { label: string; href: string };
+
 export type Project = {
   slug: string;
   name: string;
   discipline: string;
-  year: string;
+  /** Left out when it is not known, rather than guessed. */
+  year?: string;
+  /** "product" is something I built and run myself; client work is the default. */
+  kind?: "product";
+  /** The named client, when they approved being credited. Shown as "Built for". */
+  client?: string;
+  /** What I did, in a few words. Shown on the case-study page. */
+  role?: string;
+  /** Search-result title and description, in the words a buyer would type. */
+  metaTitle?: string;
+  metaDescription?: string;
   /** One plain-English line anyone can understand: what this project actually is. */
   whatItIs: string;
-  metric: { value: string; label: string };
+  /** A number or a hard fact. Left out when there is none: an adjective is not a result. */
+  metric?: { value: string; label: string };
   problem: string;
   built: string;
   outcome: string;
@@ -77,7 +111,16 @@ export type Project = {
   media: Media;
   /** Extra frames, shown only on the case-study page. */
   gallery?: GalleryShot[];
+  /** A quiet line under the lead picture, e.g. when it is an illustration. */
+  mediaNote?: string;
+  /** Things the project taught me. Short, concrete, and mine. */
+  lessons?: string[];
+  /** Articles in /writing that go deeper on this project. */
+  writing?: string[];
+  /** Live site. Rendered as "Visit the live site" and used in structured data. */
   href?: string;
+  /** Anything else worth a click: source code, a hosted demo. */
+  links?: ProjectLink[];
   /** Draft entries are excluded everywhere until content lands. */
   draft?: boolean;
 };
@@ -85,10 +128,118 @@ export type Project = {
 export const projects: Project[] = [
   // ---------------------------------------------------------------- featured
   {
+    slug: "realroyal",
+    name: "Real",
+    discipline: "Full-Stack Platform",
+    year: "2026",
+    client: "Rage Media",
+    role: "Rebuilt the product end to end, from data model to payments",
+    metaTitle: "Real: a gifting platform for creators, built with Next.js and PostgreSQL",
+    metaDescription:
+      "Case study: a wishlist and gifting platform for Colombian creators, rebuilt from a no-code app into Next.js and PostgreSQL with local payments and 42 stores.",
+    whatItIs:
+      "A wishlist and gifting platform for Colombian creators: fans buy the gifts on a creator's list from local stores, and neither side ever sees the other's name or address.",
+    metric: { value: "42", label: "Colombian stores to gift from" },
+    problem:
+      "Real started life as a no-code app that had outgrown itself. It was slow to change and hard to secure, and gifts, payments and deliveries were tracked by hand.",
+    built:
+      "I rebuilt it in code on Next.js and PostgreSQL, self-hosted: Instagram-style @handle profiles, wishlists filled from 42 Colombian stores or any link, a browser extension to add items while shopping, Wompi payments with an admin-editable fee, cash gifts through Bancolombia and Nequi, an order queue with tracking for both sides, an encrypted payout ledger, and Spanish and English throughout.",
+    outcome:
+      "Live at realroyal.co. Creators share one link, fans gift from stores they already know, and identity protection is built into the data model rather than promised in the terms.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Wompi", "Docker"],
+    media: {
+      kind: "image",
+      src: realHero,
+      alt: "Real homepage in Spanish: Tus fans te tratan como realeza, with three creators opening gifts",
+    },
+    gallery: [
+      {
+        src: realProfile,
+        alt: "A creator's public Real profile with cover, follow, tip and share",
+        caption: "A creator's page: one link to share, with tips and a wishlist. Sample creator.",
+      },
+      {
+        src: realCheckout,
+        alt: "Gift checkout with item price, service fee and total, name optional",
+        caption:
+          "The fan's checkout: the fee is shown up front, the name is optional, and nobody needs an address.",
+      },
+      {
+        src: realDashboard,
+        alt: "Creator dashboard with gifts received and recent activity",
+        caption: "The creator's dashboard: gifts, tips and their list in one place.",
+      },
+      {
+        src: realGifts,
+        alt: "Gift tracking from paid to bought, on the way and delivered, with courier tracking number",
+        caption: "Every gift tracked from paid to delivered, with the courier's tracking number.",
+      },
+      {
+        src: realHow,
+        alt: "How Real works: add a wish, share your link, get gifted",
+        caption: "Three steps for creators, with privacy promised in plain words.",
+      },
+      {
+        src: realStores,
+        alt: "Directory of 42 compatible Colombian stores",
+        caption: "42 Colombian stores tested for adding items in one click, searchable by category.",
+      },
+    ],
+    href: "https://realroyal.co/",
+  },
+  {
+    slug: "soyyo",
+    name: "Soyyo",
+    discipline: "SaaS Platform",
+    year: "2026",
+    client: "Rage Media",
+    role: "Took a white-label platform from first draft to paid launch",
+    metaTitle: "Soyyo: a link-in-bio SaaS with local payments, taken from draft to launch",
+    metaDescription:
+      "Case study: a link-in-bio platform for Colombian creators and small shops, with WhatsApp orders, Bancolombia QR, three plans and 198 themes.",
+    whatItIs:
+      "A link-in-bio platform for Colombian creators and small shops: one page for socials, shop, videos, WhatsApp orders and a Bancolombia payment QR, on free and paid plans.",
+    metric: { value: "198", label: "page themes, free plan included" },
+    problem:
+      "Creators and local shops in Colombia needed one link for everything, with what matters locally: orders over WhatsApp, Bancolombia payments, Spanish first and prices in pesos.",
+    built:
+      "I took a white-label bio-link platform all the way to launch: a new landing page and one-minute signup in Spanish and English, Free, Starter and Pro plans priced in USD and COP, a licence server and checkout, WhatsApp, Bancolombia QR and map blocks, a template gallery, SEO guides, and a deploy pipeline that blocks unsafe files.",
+    outcome:
+      "Live at soyyo.io, sold alongside Real to the same creators. Anyone can claim soyyo.io/their-name for free in about a minute.",
+    stack: ["PHP", "SQLite", "WooCommerce", "GitHub Actions"],
+    media: {
+      kind: "image",
+      src: soyyoHero,
+      alt: "Soyyo homepage: One link for everything you are, with a jeweller's bio page on a phone",
+    },
+    gallery: [
+      {
+        src: soyyoLayouts,
+        alt: "Starting layouts for a creator, a shop and a musician",
+        caption: "Start from a layout made for creators, shops or musicians.",
+      },
+      {
+        src: soyyoGallery,
+        alt: "Soyyo template gallery with pages for a creator, a jeweller, a musician and a cafe",
+        caption: "Templates for creators and local businesses, ready in a minute.",
+      },
+      {
+        src: soyyoPricing,
+        alt: "Soyyo pricing: Free, Starter and Pro",
+        caption: "Free, Starter and Pro, in USD or Colombian pesos.",
+      },
+    ],
+    href: "https://soyyo.io/",
+  },
+  {
     slug: "ppe-monitoring",
     name: "PPE Monitoring Vision System",
     discipline: "Computer Vision & Platform",
-    year: "2026",
+    year: "2025 to 2026",
+    role: "Both halves: the detection and the dashboard around it",
+    metaTitle: "PPE detection for construction sites: a hard hat monitoring system with a safety dashboard",
+    metaDescription:
+      "Case study: site cameras that check every worker's hard hat and vest, and a multi-site Next.js dashboard with compliance rates, trends and a violation log.",
     whatItIs:
       "Site cameras that check every worker is wearing their hard hat and vest, and a dashboard where a safety team watches compliance across every site and gets alerted the moment someone is not.",
     // TODO(abdullah): swap for a hard number once a client clears it (sites
@@ -101,16 +252,24 @@ export const projects: Project[] = [
       "Two halves, both mine. The vision side detects people and classifies PPE per worker from the site camera feed, flagging Hardhat against No-Hardhat frame by frame. The platform side is the product around it: a Next.js dashboard with per-site compliance rates, weekly trends, a live monitoring wall, a violation log, and user management with roles, so a safety lead runs it without ever seeing a model.",
     outcome:
       "Compliance stops being a clipboard round and becomes a number the safety team can watch, per site, with every violation timestamped and logged instead of missed.",
+    lessons: [
+      "Accuracy is only half the question. The other half is what the system does in the second it is wrong.",
+      "One picture should never decide: follow the same person over several frames, then raise the alarm.",
+      "The hard case is not the missing helmet. It is the helmet in the hand, or beside the head.",
+    ],
+    writing: ["one-frame-should-never-raise-the-alarm"],
     stack: ["YOLO", "PyTorch", "OpenCV", "Next.js", "TypeScript", "Recharts"],
     media: {
       kind: "image",
       src: ppeSiteFeed,
-      alt: "A fixed site camera looking down a walkway, with three workers boxed in green and labelled Hardhat and one boxed in red and labelled No-Hardhat",
+      focus: "center",
+      alt: "A fixed site camera looking down a walkway, with three workers boxed in green and labelled Hardhat and one boxed in red and labelled No-Hardhat; faces are blurred",
     },
+    mediaNote: "Faces are blurred.",
     gallery: [
       {
         src: ppeDetection,
-        alt: "Four workers at close range, three boxed in green and labelled Hardhat and the fourth boxed in red and labelled No-Hardhat while holding his helmet",
+        alt: "Four workers at close range, three boxed in green and labelled Hardhat and the fourth boxed in red and labelled No-Hardhat while holding his helmet; faces are blurred",
         caption:
           "Per-worker classification, not a single yes-or-no for the frame. The man holding his hard hat rather than wearing it is the case that matters.",
       },
@@ -118,13 +277,12 @@ export const projects: Project[] = [
         src: ppeDashboard,
         alt: "PPE Monitor dashboard showing worker counts, compliance percentage, site performance bars, a weekly trend line and recent safety alerts",
         caption:
-          "The overview a safety lead opens on: compliance by site, the weekly trend, and the alerts that came in today.",
+          "The overview a safety lead opens on: compliance by site, the weekly trend, and the alerts that came in today. Demo data.",
       },
       {
         src: ppeSites,
         alt: "Site monitoring grid showing six sites, each with a live detection thumbnail, worker count, violation count and compliance bar",
-        caption:
-          "Every site as a live tile, each running the same detection. The numbers here are seeded demo data.",
+        caption: "Every site as a live tile, each running the same detection. The numbers here are seeded demo data.",
       },
       {
         src: ppeAnalytics,
@@ -132,21 +290,35 @@ export const projects: Project[] = [
         caption: "The analytics layer: where violations cluster, by site and by equipment type.",
       },
     ],
+    links: [
+      { label: "Dashboard, live demo", href: "https://ppe-monitoring-dashboard.vercel.app" },
+      { label: "Dashboard on GitHub", href: "https://github.com/AbdullahRaoo/ppe-monitoring-dashboard" },
+    ],
   },
   {
     slug: "magicqc",
     name: "MagicQC",
     discipline: "Computer Vision",
     year: "2025",
+    role: "Computer vision engineer at Robionix Technologies: models, deployment and the operator's screen",
+    metaTitle: "Garment measurement with computer vision: 1.2 minutes to 10 seconds per piece",
+    metaDescription:
+      "Case study: an overhead camera that measures garments in centimetres in seconds, deployed on a live factory floor, with a QC dashboard and cloud platform.",
     whatItIs:
-      "A desktop app that measures garments from a camera to 0.2 cm, so quality control stops being slow, manual guesswork.",
-    metric: { value: "0.2 cm", label: "measurement accuracy" },
+      "A camera station that measures garments in centimetres in seconds, so quality control stops being slow, manual guesswork.",
+    metric: { value: "1.2 min to 10 s", label: "to measure one garment, on a live production floor" },
     problem:
-      "Garment QC was manual, slow and subjective. Two operators measuring the same piece disagreed, and managers had no objective record of where defects clustered.",
+      "Garment quality control meant an inspector with a tape measure checking every point by hand. It was slow and tiring, and two people often got slightly different numbers, so managers had no objective record of where defects clustered.",
     built:
-      "I built a desktop computer-vision app that measures garments to 0.2 cm, then bridged it to a cloud platform for brand, operator and purchase-order management. A separate analytics layer turns every inspection into pass/fail trends and compliance reporting.",
+      "I built the vision system and deployed it on a live production line, from training the models to the operator's screen. The operator lays the garment flat, an overhead camera captures it, a model finds the key points, and measurements such as chest width, sleeve length and body length appear in centimetres within seconds. Results flow straight into a QC dashboard and are checked against the size spec. A cloud platform handles brands, operators and purchase orders, and an analytics layer turns every inspection into pass/fail trends.",
     outcome:
-      "Manufacturers now measure garments in seconds with near-zero error, and QC managers get piece-level history instead of guesswork.",
+      "Measuring one piece dropped from about 1.2 minutes to about 10 seconds, at 0.2 cm measurement accuracy, with the same result every time instead of one that depends on who held the tape.",
+    lessons: [
+      "Factory lighting, wrinkled fabric and dark colours are much harder than a clean dataset.",
+      "Operators need a simple interface more than they need a clever model.",
+      "The real test is speed: it has to keep up with the line.",
+    ],
+    writing: ["garment-measurement-factory-floor"],
     stack: ["OpenCV", "Python", "Laravel", "MySQL", "Windows EXE"],
     media: {
       kind: "image",
@@ -158,46 +330,74 @@ export const projects: Project[] = [
   {
     slug: "virtual-try-on",
     name: "Virtual Try-On",
-    discipline: "Multimodal / VLM",
-    year: "2024",
+    discipline: "Generative AI",
+    year: "2026",
+    role: "Designed and built the pipeline",
+    metaTitle: "AI virtual try-on: put any garment on a model photo without a reshoot",
+    metaDescription:
+      "Case study: a virtual try-on pipeline that puts any garment on any model photo, keeping pose, lighting and body shape, with a masking engine and a LoRA-tuned diffusion model.",
     whatItIs:
-      "See how a garment actually looks on you before buying, rendered by a vision-language model that reasons about fit.",
+      "Put any garment on any model photo, keeping pose, lighting and body shape, without a new photoshoot for every product.",
     // TODO(abdullah): add a real metric (render time, or conversion lift if a
     // client shares it). The sample renders are real output from the system.
-    metric: { value: "VLM", label: "vision-language try-on" },
+    metric: { value: "No reshoot", label: "needed per product" },
     problem:
-      "Shoppers cannot tell how a garment will actually sit on them from a product photo, and static size charts do not answer the question either.",
+      "Showing every product on a model meant a photoshoot per item, and a product photo alone does not answer how a garment sits on a body.",
     built:
-      "I built a virtual try-on system on vision-language models: it reads a person image and a target garment, reasons about fit and drape, and renders the garment onto the person rather than pasting a flat overlay.",
+      "A pipeline of body analysis, a custom masking engine and a garment-conditioned diffusion model, fine-tuned with LoRA and served on serverless GPUs, so the garment is rendered onto the person rather than pasted over them.",
     outcome:
-      "A working try-on pipeline that treats the garment as something to understand, not just composite, giving shoppers a realistic preview before they buy.",
-    stack: ["Python", "PyTorch", "VLM", "Diffusion", "ONNX"],
+      "Photorealistic garment transfer onto real model photos, replacing only the clothing region and leaving pose, face and background alone.",
+    stack: ["Python", "SDXL", "LoRA", "OpenPose", "DensePose"],
     media: {
       kind: "image",
       src: tryOnShot,
+      fit: "contain",
       alt: "Virtual try-on result: the person on the left, the target striped shirt in the middle, and the rendered result on the right wearing it",
     },
+    gallery: [
+      {
+        src: tryOnShirt,
+        alt: "Person, striped shirt and the person wearing the shirt",
+        caption: "Person, garment, result: a striped shirt swapped onto the same model.",
+      },
+      {
+        src: tryOnPants,
+        alt: "Person, burgundy trousers and the person wearing the trousers",
+        caption: "Trousers instead of a top: the rest of the outfit stays untouched.",
+      },
+      {
+        src: tryOnLinen,
+        alt: "Woman, white linen shirt and the woman wearing the shirt",
+        caption: "A different body and a different garment type, through the same pipeline.",
+      },
+    ],
   },
   {
     slug: "uav-sar",
     name: "UAV Search & Rescue",
     discipline: "Computer Vision",
-    year: "2024",
+    year: "2025 to 2026",
+    role: "Detection, geolocation, autonomy and the ground station",
+    metaTitle: "Search and rescue drone: on-board person detection with ROS 2 and a Raspberry Pi",
+    metaDescription:
+      "Case study: an autonomous search-and-rescue drone that finds people on board a Raspberry Pi, turns detections into GPS positions and flies a ROS 2 state machine.",
     whatItIs:
-      "A search-and-rescue drone that spots people from the air on its own, deciding on-board in real time instead of streaming to a server.",
-    // TODO(abdullah): add the on-aircraft figure. The 81.8 FPS in the gallery is
+      "A search-and-rescue drone that finds people from the air and decides on board, in real time, instead of streaming video to a server. It flew on a real drone, where it detected and followed a person.",
+    // TODO(abdullah): add the on-aircraft frame rate. The 81.8 FPS in the gallery is
     // the simulation run, so it is captioned as such rather than used as the headline.
-    metric: { value: "Real-time", label: "detection on the edge" },
+    metric: { value: "On board", label: "detection on a Raspberry Pi, no cloud, no GPU" },
     problem:
-      "Search-and-rescue from a drone needs detection that runs on the aircraft in real time. Streaming video to a server and waiting is not an option when the compute and the link are both constrained.",
+      "In a disaster the first hours decide who makes it. Ground teams are slow over flooded or hazardous terrain, and flying a drone by hand ties up a skilled operator per aircraft. Compute and the radio link are both limited, so detection has to run on the aircraft.",
     built:
-      "I built the autonomy and vision stack: YOLOv8 detection exported to ONNX and run on edge GPUs, wired into a ROS 2 system for autonomous flight, with detections distributed across compute so the aircraft decides on-board.",
+      "SkyResQ turns the operator into a supervisor: the aircraft flies the search itself, recognises a survivor, works out where they actually are on the ground, and can drop a payload such as water, a comms beacon or a medical kit before returning home. Detection runs on a Raspberry Pi in the air with an ARM-optimised (NCNN) YOLO model, kept real-time with frame-skipping and a small input size. A pixel-to-GPS step back-projects each detection through the calibrated camera, corrects for gimbal and drone attitude and intersects the ground plane, giving a real latitude and longitude. A ROS 2 state machine flies search, confirm, approach (never directly over the person), controlled descent, drop and return, with confidence gating and a timeout on every state so it cannot hang.",
     outcome:
-      "Real-time on-board detection and autonomous search behaviour, with the heavy compute handled at the edge instead of a round-trip to a base station.",
-    stack: ["ROS 2", "YOLOv8", "ONNX", "PyTorch", "Edge GPU"],
+      "The whole stack was validated in simulation (ArduCopter SITL and Gazebo) running the same code and firmware that flies the real drone, then flown, where it detected and followed a person. Safety is layered: RC pilot override, a one-action kill switch, geofencing, and autopilot failsafes that do not depend on the companion computer.",
+    writing: ["pixel-to-gps-drone-search"],
+    stack: ["ROS 2", "YOLO", "NCNN", "ONNX", "OpenCV", "Raspberry Pi", "Gazebo / SITL"],
     media: {
       kind: "image",
       src: uavTracking,
+      focus: "center",
       alt: "The simulated terrain the drone is flying over, beside a MOT tracking window holding a lock on a person, with the detection log streaming underneath",
     },
     gallery: [
@@ -217,8 +417,13 @@ export const projects: Project[] = [
         src: uavSimulation,
         alt: "Gazebo simulation of a street scene beside a YOLO window detecting two people at 81.8 FPS",
         caption:
-          "Detection running against the simulated flight before it ever touches an aircraft. Two people held at 81.8 FPS.",
+          "Detection running against the simulated flight before it ever touches an aircraft. Two people held at 81.8 FPS in simulation.",
       },
+    ],
+    links: [
+      { label: "Flight software on GitHub", href: "https://github.com/AbdullahRaoo/skyresq" },
+      { label: "Ground station, live demo", href: "https://sky-resq.vercel.app" },
+      { label: "Ground station on GitHub", href: "https://github.com/AbdullahRaoo/sky-resq-dashboard" },
     ],
   },
   {
@@ -240,7 +445,6 @@ export const projects: Project[] = [
       kind: "image",
       src: fenixAdmin,
       alt: "Fenix Brokers authenticated admin dashboard showing product catalog management",
-      focus: "center",
     },
     href: "https://fenix-brokers.vercel.app/",
   },
@@ -272,6 +476,163 @@ export const projects: Project[] = [
 
   // ----------------------------------------------------------------- archive
   {
+    slug: "ai-coach",
+    name: "AI Coach",
+    discipline: "Computer Vision",
+    kind: "product",
+    year: "2026",
+    role: "Product and pipeline",
+    metaTitle: "Football match analysis from video: player tracking, heat maps and shot maps",
+    metaDescription:
+      "A computer-vision product that turns ordinary match video into player tracking, heat maps, passing networks, shot maps and highlight clips.",
+    whatItIs:
+      "Match analysis for football clubs: upload the recording you already have, get player tracking, heat maps, shot maps and highlight clips back.",
+    problem:
+      "Most clubs film every match and almost nobody rewatches it. Ninety minutes of footage sits on a drive while coaching feedback runs on memory.",
+    built:
+      "A computer-vision pipeline that detects every player and the ball frame by frame, keeps their identities through occlusion, and turns movement into heat maps, passing networks, shot maps, sprint profiles and coach-approved highlight clips, delivered as match reports and personal player pages.",
+    outcome:
+      "The aim is a report and a clip list after the final whistle, and a page for each player to review decisions. Parts of it are still rolling out, and every picture here is a sample output with illustrative values, not a real club's data.",
+    stack: ["YOLO", "Multi-object tracking", "Re-ID", "Python", "Next.js"],
+    media: {
+      kind: "image",
+      src: aiCoachHeat,
+      alt: "Whole-team heat map drawn on a football pitch, hottest in two central areas on the left",
+    },
+    mediaNote: "A sample report output with illustrative values.",
+    gallery: [
+      {
+        src: aiCoachPass,
+        alt: "Passing network drawn on a pitch, with thicker lines between players who pass more",
+        caption: "Who connects with whom. Thicker lines mean more passes. Illustrative values.",
+      },
+      {
+        src: aiCoachShots,
+        alt: "Shot map showing the position, minute and outcome of each shot",
+        caption: "Every shot, with the minute and the outcome. Illustrative values.",
+      },
+    ],
+  },
+  {
+    slug: "ai-receptionist",
+    name: "AI Receptionist",
+    discipline: "Automation & AI Agents",
+    kind: "product",
+    year: "2026",
+    role: "Product, agent design and integrations",
+    metaTitle: "AI receptionist that answers calls and WhatsApp and books into your calendar",
+    metaDescription:
+      "A voice and WhatsApp AI receptionist that answers every call, books into your real calendar, writes to your CRM and hands sensitive cases to a person.",
+    whatItIs:
+      "A voice and WhatsApp receptionist that answers every call, books into your real calendar and hands anything sensitive to a person.",
+    problem:
+      "Small businesses lose bookings to missed calls, after-hours messages and a front desk that is busy with the person standing in front of it.",
+    built:
+      "An agent that answers calls and chats in the customer's language, checks live availability, books, reschedules and cancels in the calendar you already use, writes the contact into your CRM, and escalates to a human with a summary the moment a request is clinical, angry or unusual.",
+    outcome:
+      "The phone is answered every time, the calendar fills itself, and staff only pick up the conversations that need a human. It reuses the routing I shipped for the hospital project.",
+    stack: ["Voice agents", "WhatsApp API", "LLM routing", "n8n", "Calendar + CRM sync"],
+    media: {
+      kind: "schematic",
+      caption: "Every call answered, anything sensitive handed to a person.",
+      steps: [
+        { label: "Call or WhatsApp", role: "input" },
+        { label: "Voice and chat agent", role: "ai" },
+        { label: "Live calendar + CRM", role: "logic" },
+        { label: "Human handover", role: "output" },
+      ],
+    },
+  },
+  {
+    slug: "private-ai",
+    name: "Private AI",
+    discipline: "Automation & AI Agents",
+    kind: "product",
+    year: "2026",
+    role: "Product, deployment and tuning",
+    metaTitle: "Private AI for your office: a ChatGPT-style assistant on your own computer",
+    metaDescription:
+      "A private AI assistant that runs on a computer in your office, answers from your own files with the page cited, and keeps working without the internet.",
+    whatItIs:
+      "A ChatGPT-style assistant that runs on a server in your own office, so contracts, client lists and code never leave the building.",
+    metric: { value: "On-premise", label: "your data stays on your own hardware" },
+    problem:
+      "Every prompt typed into a public chatbot is a copy of your data on someone else's servers. Staff paste contracts, client details and code into personal accounts every day, usually without telling anyone, and the official alternative is a business plan billed per seat, every month, with the data still leaving the network.",
+    built:
+      "An open-weight language model sized to your hardware, running on a machine you own, with private search over your shared drives, user accounts and an audit log of every question. It plugs into the folders you already use, keeps working with the internet unplugged, and I handle the setup, updates and tuning.",
+    outcome:
+      "The team gets an assistant that knows the firm's own documents and cites the file it read. In my own test, one person's usage ran on an ordinary PC with an 8 GB graphics card.",
+    stack: ["Open-weight LLMs", "vLLM / Ollama", "Private RAG", "Docker", "On-prem GPU"],
+    media: {
+      kind: "schematic",
+      caption: "The question is answered inside the building, with the line to public AI services cut.",
+      steps: [
+        { label: "Staff question", role: "input" },
+        { label: "Private search over your files", role: "logic" },
+        { label: "Open-weight LLM on your server", role: "ai" },
+        { label: "Answer with the page cited", role: "output" },
+      ],
+    },
+  },
+  {
+    slug: "uno-whos-turn",
+    name: "UNO WHOS TURN",
+    discipline: "Computer Vision",
+    role: "Card recognition on the Pi and the companion app",
+    metaTitle: "Card game camera on a Raspberry Pi: real-time card recognition with a phone app",
+    metaDescription:
+      "Case study: a small camera that recognises every card on the table in real time on a Raspberry Pi, checks it may be played, and drives a phone app that shows whose turn it is.",
+    whatItIs:
+      "A small camera watches the card game on your table, checks every card, and an app on your phone shows whose turn it is.",
+    metric: { value: "Real time", label: "on a Raspberry Pi at the table" },
+    problem: "In a fast card game people lose track of whose turn it is, and a wrong card is easy to miss.",
+    built:
+      "Camera software that recognises each card, front and back, and checks whether it may be played. It runs on a Raspberry Pi, a computer the size of a bank card, next to the table, and a phone app shows the game and whose turn it is.",
+    outcome:
+      "The camera checks every card as it lands on the table and the app follows the game, so the table always knows who is next.",
+    stack: ["Computer vision", "Raspberry Pi", "Python", "Mobile app"],
+    media: {
+      kind: "schematic",
+      caption: "The table is watched by a computer the size of a bank card.",
+      steps: [
+        { label: "Camera at the table", role: "input" },
+        { label: "Card recognition on a Pi", role: "ai" },
+        { label: "Rules check", role: "logic" },
+        { label: "Phone app", role: "output" },
+      ],
+    },
+  },
+  {
+    slug: "debugme",
+    name: "DebugMe",
+    discipline: "Full-Stack & AI",
+    year: "2025",
+    role: "Built at an IEEE hackathon",
+    metaTitle: "DebugMe: an AI technical interviewer, 3rd place at an IEEE hackathon",
+    metaDescription:
+      "A full-stack app that runs and evaluates real coding interviews with an LLM, built at an IEEE hackathon and awarded third place.",
+    whatItIs:
+      "An app that runs a real coding interview with an LLM, follows up on the answers and scores them.",
+    metric: { value: "3rd place", label: "IEEE hackathon" },
+    problem:
+      "Technical interviews are slow to schedule and hard to run consistently, and a candidate rarely gets structured feedback.",
+    built:
+      "A full-stack application where an LLM conducts the interview: it poses technical problems, asks contextual follow-up questions, evaluates the candidate's code and answers, and returns structured feedback on performance.",
+    outcome: "Built at an IEEE hackathon and awarded third place. The source is public.",
+    stack: ["Python", "OpenAI API", "Prompt engineering", "Web front end"],
+    media: {
+      kind: "schematic",
+      caption: "An interview run by a model, with the scoring done at the end.",
+      steps: [
+        { label: "Candidate", role: "input" },
+        { label: "LLM interviewer", role: "ai" },
+        { label: "Follow-ups and evaluation", role: "logic" },
+        { label: "Structured feedback", role: "output" },
+      ],
+    },
+    links: [{ label: "Source on GitHub", href: "https://github.com/AbdullahRaoo/DebugMe" }],
+  },
+  {
     slug: "seo-automation-engine",
     name: "SEO Automation Engine",
     discipline: "Automation",
@@ -299,6 +660,7 @@ export const projects: Project[] = [
   },
   {
     slug: "animated-film-network",
+    client: "Rage Media",
     name: "Animated Film Network",
     discipline: "Full-Stack Systems",
     year: "2025",
@@ -326,7 +688,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "A bilingual site for a data-protection consultancy, explaining their GDPR services clearly enough to turn visitors into consultation requests.",
-    metric: { value: "Bilingual", label: "GDPR-compliant enterprise site" },
     problem:
       "Their previous site did not reflect the professionalism clients expect from a data-protection firm, and it did not clearly explain their GDPR and LOPD services.",
     built:
@@ -347,7 +708,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "An online store for a wellness practice, selling products, courses and remote consultations to an international audience.",
-    metric: { value: "3 in 1", label: "products, courses, consultations" },
     problem:
       "A holistic-wellness practice needed to translate itself into a calming online space that could sell products, courses and remote consultations internationally.",
     built:
@@ -368,7 +728,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "A searchable used car-parts catalogue with a request system, so customers can find a part instead of phoning to ask.",
-    metric: { value: "Searchable", label: "parts catalog + requests" },
     problem:
       "An auto-salvage business needed customers to find parts and services easily, and to handle part requests and vehicle deregistration enquiries online.",
     built:
@@ -389,7 +748,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "A store for handmade Spanish espadrilles that tells the maker's story and ships across the EU.",
-    metric: { value: "EU-wide", label: "shipping, sales up since launch" },
     problem:
       "A maker of traditional Spanish espadrilles wanted to reach a global audience while telling its story of craftsmanship and sustainable materials.",
     built:
@@ -410,7 +768,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "An online shop for a stationery and bookshop, opening a second sales channel for the back-to-school rush.",
-    metric: { value: "New channel", label: "handles the seasonal peak" },
     problem:
       "A stationery and bookshop needed an online channel to showcase its range and reach more local customers, especially during the back-to-school rush.",
     built:
@@ -431,7 +788,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "A site for a construction-materials supplier, built to show an extensive catalogue and win commercial clients.",
-    metric: { value: "24h", label: "delivery promise, front and centre" },
     problem:
       "A construction-materials supplier needed a modern site that showcased an extensive catalog and built trust with commercial clients.",
     built:
@@ -452,7 +808,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "A site for a construction and renovation firm, built to make homeowners confident enough to enquire about big jobs.",
-    metric: { value: "More", label: "quality leads after launch" },
     problem:
       "A construction and renovation business needed a website that builds confidence with homeowners considering bigger projects.",
     built:
@@ -472,7 +827,6 @@ export const projects: Project[] = [
     discipline: "Web Platform",
     year: "2024",
     whatItIs: "A site for a logistics company that makes its range of services easy to understand at a glance.",
-    metric: { value: "Steady", label: "stream of new enquiries" },
     problem:
       "A logistics company needed a professional site that clearly communicated its range of services to potential clients.",
     built:
@@ -493,7 +847,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "A showcase for a bespoke wedding-dress atelier, built so the craft is the first thing you notice.",
-    metric: { value: "Lift", label: "in enquiries and bookings" },
     problem:
       "VanShir's online presence did not do justice to their craft of custom wedding dresses and alterations.",
     built:
@@ -514,7 +867,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "A clean site for a podiatry clinic, built so patients can understand the services and book without friction.",
-    metric: { value: "Clearer", label: "path from visit to booking" },
     problem:
       "A podiatry clinic needed a simple, trustworthy site that made it easy for patients to understand services and book appointments.",
     built:
@@ -535,7 +887,6 @@ export const projects: Project[] = [
     year: "2024",
     whatItIs:
       "A straightforward site for a property-management firm, laying out services so owners can see the value quickly.",
-    metric: { value: "Credibility", label: "in the local market" },
     problem:
       "A property-management firm needed a clean site that outlined services so owners could find them and understand their value.",
     built:
@@ -559,55 +910,102 @@ export const projects: Project[] = [
   {
     slug: "rentmind",
     name: "RentMind",
-    discipline: "AI",
-    year: "TODO",
-    whatItIs: "TODO",
-    metric: { value: "TODO", label: "TODO" },
-    problem: "TODO",
-    built: "TODO",
-    outcome: "TODO",
-    stack: [],
+    discipline: "Full-Stack & AI",
+    year: "2025",
+    role: "Full-stack build and the AI pipelines",
+    metaTitle: "RentMind: an AI platform for landlords with tenant screening and rent pricing",
+    metaDescription:
+      "A Django and Next.js platform for landlords with an AI chatbot, tenant screening, predictive maintenance and an XGBoost rent-pricing model.",
+    whatItIs:
+      "A platform for landlords that screens tenants, predicts maintenance and suggests rents, with an assistant you can ask in plain language.",
+    metric: { value: "3 models", label: "inside one dashboard, plus a chat assistant" },
+    problem:
+      "A landlord's decisions about who to rent to, what to charge and what needs fixing are usually made from scattered notes and instinct.",
+    built:
+      "A Django backend with real-time WebSocket updates and a Next.js front end. Tenant screening uses vector search with sentence embeddings, rent pricing is an XGBoost model, predictive maintenance raises alerts from property data, and a LangChain and OpenAI chat layer sits on top so the landlord can ask questions in plain language.",
+    outcome:
+      "Three separate AI pipelines and a conversational layer, served inside one product dashboard rather than as separate notebooks. The source is public.",
+    stack: ["Django", "Next.js", "LangChain", "OpenAI", "XGBoost", "FAISS"],
     media: {
       kind: "schematic",
-      caption: "TODO",
+      caption: "Three pipelines behind one dashboard, with a chat layer on top.",
       steps: [
-        { label: "Input", role: "input" },
-        { label: "Model", role: "ai" },
-        { label: "Output", role: "output" },
+        { label: "Property and tenant data", role: "input" },
+        { label: "Screening, pricing, maintenance", role: "ai" },
+        { label: "Django + WebSockets", role: "logic" },
+        { label: "Dashboard and chat", role: "output" },
       ],
     },
-    draft: true,
+    links: [{ label: "Source on GitHub", href: "https://github.com/AbdullahRaoo/RentMind-AI-for-Landlords" }],
   },
 ];
 
-/** Everything publishable, newest work first as authored. */
-export const allWork = projects.filter((p) => !p.draft);
+/** Everything publishable, in the order the archive reads: the featured eight first. */
+const publishable = projects.filter((p) => !p.draft);
 
-/** The six that lead the home page. */
 /**
  * The lead order on the home page, curated rather than array order.
  *
- * Most of the shipped work is full-stack, so the front page opens on a platform
- * and alternates from there. Computer vision is the differentiator and stays
- * prominent, but it no longer implies the whole practice is cameras.
+ * Most of the shipped work is full-stack, so the front page opens on a live
+ * platform and alternates from there. Computer vision is the differentiator and
+ * stays prominent, but it no longer implies the whole practice is cameras.
  */
 const FEATURED_ORDER = [
-  "fenix-brokers",
-  "ppe-monitoring",
-  "virtual-try-on",
-  "animated-film-network",
   "magicqc",
-  "hsm-lead-routing",
+  "realroyal",
+  "ppe-monitoring",
+  "fenix-brokers",
   "uav-sar",
-  "palazzo-del-benessere",
+  "soyyo",
+  "hsm-lead-routing",
+  "animated-film-network",
 ] as const;
 
 export const selectedWork = FEATURED_ORDER.map((slug) => {
-  const project = allWork.find((p) => p.slug === slug);
+  const project = publishable.find((p) => p.slug === slug);
   if (!project) throw new Error(`FEATURED_ORDER names a missing project: ${slug}`);
   return project;
 });
 
+export const allWork: Project[] = [
+  ...selectedWork,
+  ...publishable.filter((p) => !(FEATURED_ORDER as readonly string[]).includes(p.slug)),
+];
+
 export function getProject(slug: string) {
   return allWork.find((p) => p.slug === slug);
+}
+
+export type WorkGroup = "platforms" | "vision" | "automation" | "sites";
+
+export const workGroups: { id: WorkGroup; title: string; blurb: string }[] = [
+  {
+    id: "platforms",
+    title: "Platforms and products",
+    blurb: "Full-stack systems people log into every day: admin panels, marketplaces, SaaS.",
+  },
+  {
+    id: "vision",
+    title: "Computer vision and generative AI",
+    blurb: "Models that run on real hardware or on real photos, with the software around them.",
+  },
+  {
+    id: "automation",
+    title: "Automation and AI agents",
+    blurb: "Pipelines and agents that take repetitive work off a team.",
+  },
+  {
+    id: "sites",
+    title: "Business sites and stores",
+    blurb: "Fast, search-friendly sites and online shops for small businesses.",
+  },
+];
+
+/** Which shelf of /work a project sits on, from its discipline label. */
+export function groupOf(p: Project): WorkGroup {
+  const d = p.discipline.toLowerCase();
+  if (d.includes("vision") || d.includes("generative")) return "vision";
+  if (d.includes("automation")) return "automation";
+  if (d.includes("e-commerce") || d === "web platform") return "sites";
+  return "platforms";
 }

@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, DM_Mono, Hanken_Grotesk } from "next/font/google";
 
@@ -18,14 +19,22 @@ import "./globals.css";
  * sparingly, never on eyebrows or labels, so the page stops feeling like a
  * terminal.
  *
- * `display: "optional"` so a late font swap can never re-wrap the headline and
- * shift layout (that was the whole of the earlier mobile CLS).
+ * Bricolage (the display face) is `swap`: it carries the identity, and with `optional` a
+ * first-time visitor on a slow connection often never saw it at all, because the fallback
+ * wins for that whole page view. next/font generates a size-adjusted fallback for each
+ * face (`size-adjust` and the ascent/descent overrides in the built CSS), so the swap
+ * lands within a few percent of the same metrics and layout shift stays at 0.
+ *
+ * Hanken (body text) stays `optional`. Swapping it re-lays-out every paragraph on the
+ * page, which measured as a ~400ms long task on a throttled phone, for a difference
+ * most people cannot see between it and its metric-matched fallback. DM Mono is barely
+ * used and also stays optional.
  */
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
   variable: "--font-bricolage",
-  display: "optional",
+  display: "swap",
 });
 
 const hanken = Hanken_Grotesk({
@@ -108,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           blank the page.
         */}
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}.ci-name,.ci-role,.ci-det,.ci-erp,.det-box,.det-label{opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important;filter:none!important}`}</style>
+          <style>{`[data-reveal],[data-wire] .wire-line,[data-wire] .wire-node{opacity:1!important;transform:none!important}.ci-name,.ci-role,.ci-det,.ci-erp,.det-box,.det-label{opacity:1!important;visibility:visible!important;transform:none!important;clip-path:none!important;filter:none!important}`}</style>
         </noscript>
       </head>
       <body>
@@ -119,6 +128,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        <Analytics />
       </body>
     </html>
   );

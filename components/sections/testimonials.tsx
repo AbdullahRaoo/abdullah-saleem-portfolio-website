@@ -1,7 +1,9 @@
 import { Reveal } from "@/components/ui/reveal";
 import { SectionWire } from "@/components/ui/section-wire";
 import { site } from "@/lib/site";
-import { testimonials } from "@/lib/testimonials";
+import { testimonials as all } from "@/lib/testimonials";
+
+const testimonials = all.filter((t) => t.featured);
 
 /**
  * Real client quotes, given their own section rather than buried inside a card

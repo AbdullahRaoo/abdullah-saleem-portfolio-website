@@ -5,21 +5,44 @@ import type { Project } from "@/lib/projects";
 /**
  * The visual on top of a project card.
  *
- * Real screenshots are shown in full (object-contain on an ink field) rather
- * than cropped, so nothing important is cut off the sides. Projects without a
- * real asset get a designed, labelled placeholder that still shows the real
- * pipeline, so a missing image reads as intentional and can be swapped in later.
+ * On a card, a screenshot fills the frame from its top-left, like a window onto
+ * the product. A photo (`focus: "center"`) is centred instead. The try-on strips would lose their meaning cropped, so they set
+ * `fit: "contain"` and are shown whole. The case-study page passes
+ * `whole` and always gets the full picture.
+ *
+ * Projects with no screenshot get a diagram of how the system works instead.
  */
-export function ProjectVisual({ project }: { project: Project }) {
+export function ProjectVisual({
+  project,
+  priority = false,
+  whole = false,
+}: {
+  project: Project;
+  /** True for a lead image that is above the fold; cards below it stay low priority. */
+  priority?: boolean;
+  /** Show the entire picture at its own shape instead of filling a 16:10 card. */
+  whole?: boolean;
+}) {
   if (project.media.kind === "image") {
+    const { src, focus, fit } = project.media;
+    const contain = whole || fit === "contain";
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-line bg-ink">
+      <div
+        className={`relative w-full overflow-hidden bg-ink ${whole ? "" : "aspect-[16/10] border-b border-line"}`}
+        style={whole ? { aspectRatio: `${src.width} / ${src.height}` } : undefined}
+      >
         <Image
-          src={project.media.src}
+          src={src}
           alt={project.media.alt}
           fill
           sizes="(min-width: 768px) 46vw, 92vw"
-          className="media-img object-contain p-2"
+          priority={priority}
+          // A card is below the fold on first load. Low priority keeps it from sharing
+          // bandwidth with the portrait, which is the page's Largest Contentful Paint.
+          fetchPriority={priority ? "high" : "low"}
+          className={`media-img ${
+            contain ? "object-contain" : focus === "center" ? "object-cover" : "object-cover object-left-top"
+          }`}
         />
       </div>
     );
@@ -27,32 +50,23 @@ export function ProjectVisual({ project }: { project: Project }) {
 
   const steps = project.media.steps;
   return (
-    <div className="cv-panel relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-line p-5">
-      <div className="flex items-center justify-between">
-        <span className="rounded-full border border-line bg-ink/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted backdrop-blur-sm">
-          Preview pending
-        </span>
-        <span className="font-display text-4xl font-extrabold text-line" aria-hidden="true">
-          {project.name.charAt(0)}
-        </span>
-      </div>
+    <div className="cv-panel relative flex aspect-[16/10] w-full flex-col justify-between gap-4 overflow-hidden border-b border-line p-6">
+      <p className="text-[13px] font-medium text-muted">How it works</p>
 
-      {/* The real pipeline, rendered as the placeholder's content. */}
-      <ol className="flex flex-wrap items-center gap-x-2 gap-y-2">
-        {steps.map((step, i) => (
-          <li key={step.label} className="flex items-center gap-2">
+      <ol className="relative flex flex-col gap-2">
+        {steps.map((step) => (
+          <li key={step.label} className="flex items-center gap-3">
             <span
-              className={`rounded-md border px-2.5 py-1 text-[11px] font-medium ${
-                step.role === "ai"
-                  ? "border-primary/50 text-text [box-shadow:inset_2px_0_0_var(--color-primary)]"
-                  : "border-line text-muted"
+              aria-hidden="true"
+              className={`size-2 shrink-0 rounded-full ${step.role === "ai" ? "bg-primary" : "bg-line"}`}
+            />
+            <span
+              className={`text-[15px] leading-snug ${
+                step.role === "ai" ? "font-semibold text-text" : "text-text/80"
               }`}
             >
               {step.label}
             </span>
-            {i < steps.length - 1 ? (
-              <span className="h-px w-3 bg-line" aria-hidden="true" />
-            ) : null}
           </li>
         ))}
       </ol>

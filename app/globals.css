@@ -161,11 +161,9 @@
   */
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.6875rem;
-    line-height: 1;
+    font-size: 0.875rem;
+    line-height: 1.3;
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
     color: var(--color-muted);
   }
 
@@ -225,17 +223,11 @@
     100% 4px;
 }
 
-/* Segmentation edge: a soft green rim traces the cut-out silhouette (diegetic
-   detection colour, so the reserved orange signal stays off this panel). */
-.cv-subject {
-  filter: drop-shadow(0 0 1px rgb(62 207 142 / 0.7)) drop-shadow(0 0 8px rgb(62 207 142 / 0.22));
-}
-
 /* The detection overlay (.det-*) is sequenced by GSAP in
    components/cinematic-hero.tsx, so it carries no CSS animation of its own.
    The global prefers-reduced-motion rule above still zeroes any transition,
    and the timeline itself renders the settled state when motion is reduced. */
-.det-scan {
+.det-scan-line {
   box-shadow: 0 0 10px 1px rgb(62 207 142 / 0.55);
 }
 
@@ -243,11 +235,53 @@
    effect left the settled composition visible in the server HTML for a frame,
    so the panels flashed on screen before the sequence began. The <noscript>
    rule in app/layout.tsx restores them if JS never runs. */
-.ci-name,
-.ci-role,
 .ci-det,
 .ci-erp {
   opacity: 0;
+}
+
+/* On a phone the portrait is on screen from the first frame: it is the largest thing in
+   the viewport, so making it wait for JavaScript made it the late Largest Contentful Paint. */
+@media (max-width: 1023.98px) {
+  .ci-det {
+    opacity: 1;
+  }
+}
+
+/* The name and designation entrance, in CSS so it starts on the first frame. It used to be
+   GSAP, and those two lines are the page's Largest Contentful Paint, so waiting for the
+   script to load and hydrate cost ~3s of LCP on a throttled phone. The timeline in
+   cinematic-hero.tsx reads how far this has got and carries on from there.
+   `backwards` holds the starting state during the delay and then releases the element, so
+   GSAP's later inline styles (the desktop recede) are not overridden by a lingering fill. */
+@keyframes ci-name-in {
+  from {
+    opacity: 0;
+    transform: translateY(42px) scale(0.94);
+    filter: blur(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes ci-role-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.ci-name {
+  animation: ci-name-in 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.ci-role {
+  animation: ci-role-in 1.1s cubic-bezier(0.645, 0.045, 0.355, 1) 0.8s backwards;
 }
 
 /* The scroll cue. Two motions, deliberately out of phase: the whole cue
@@ -283,4 +317,97 @@
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Print. /resume is the source of the downloadable CV, and people also print
+   the page directly, in whichever theme they happen to be in. Paper is always
+   ink on white: the tokens are reset here so no theme can print light-on-light.
+--------------------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+
+@media print {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --color-ink: #ffffff;
+    --color-surface: #ffffff;
+    --color-line: #bdbdbd;
+    --color-text: #111111;
+    --color-muted: #3d3d3d;
+    --color-signal: #111111;
+    --color-signal-strong: #111111;
+    --color-primary: #111111;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  /* The dev indicator and any floating chrome must never reach the PDF. */
+  nextjs-portal {
+    display: none !important;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal. One fade-and-rise for blocks, one draw-and-settle for the section
+   wire. The elements start hidden and `data-in` is added by useInView the first time
+   they scroll into view. Plain CSS transitions: no animation library on the page.
+   The <noscript> rule in layout.tsx shows everything if JavaScript never runs.
+--------------------------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+
+[data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+[data-wire] .wire-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s ease-in-out;
+}
+
+[data-wire] .wire-node {
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 0.35s ease-out 0.75s,
+    transform 0.35s ease-out 0.75s;
+}
+
+[data-wire][data-in] .wire-line {
+  transform: none;
+}
+
+[data-wire][data-in] .wire-node {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-wire] .wire-line,
+  [data-wire] .wire-node {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

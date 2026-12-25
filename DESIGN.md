@@ -47,7 +47,7 @@ About 7s end to end. Any scroll, click, tap or keypress multiplies the timeline'
 The resting split is **38 / 62**: the portrait is the smaller panel, the dashboard the larger one, so the systems half carries the weight.
 
 - **Left, the CV model** (`components/detection-hero.tsx`): the real portrait with exactly one detection box, deliberately no face box, no telemetry chrome. The photo sits in a fixed-aspect frame matching the asset, so the box, positioned in percentages of that frame, tracks the subject at any size.
-- **Right, the full-stack system** (`components/erp-dashboard.tsx`): a real admin console, window chrome, a left sidebar, record header, stat tiles, module meters and a throughput chart, all fed from `lib/site` + `lib/capabilities`.
+- **Right, the work** (`components/hero-work.tsx`): name, role and availability, then real screens from four shipped projects, one tab each. Never skill percentages or invented charts.
 
 The final grid is reserved from first paint and the whole sequence is transform + opacity only, so it shifts no layout (CLS 0). The introduction copy (headline, CTA, stats) lives in `components/sections/intro.tsx`, below the fold, appearing on scroll.
 

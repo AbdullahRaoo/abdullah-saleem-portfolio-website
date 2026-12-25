@@ -17,7 +17,12 @@ import { mailto, site } from "@/lib/site";
  * back-to-top, theme, menu, and the primary CTA at the far right.
  */
 
-const MENU = [...site.nav, { label: "Contact", href: "/#contact" }];
+const MENU = [
+  ...site.nav,
+  { label: "Hire me", href: "/hire" },
+  { label: "CV", href: "/resume" },
+  { label: "Contact", href: "/#contact" },
+];
 
 export function FloatingNav() {
   const [shown, setShown] = useState(false);

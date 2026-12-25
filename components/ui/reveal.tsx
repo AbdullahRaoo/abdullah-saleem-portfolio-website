@@ -1,15 +1,20 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+
+import { useInView } from "@/components/ui/use-in-view";
 
 /**
  * The single scroll-reveal used across the page: fade plus a 12px rise, once.
  * One reveal, applied consistently, reads as intent. Several different reveals
  * read as an effects demo.
  *
- * Under reduced motion this renders a plain wrapper, so content is present and
- * final on first paint rather than animating to a resting state.
+ * Plain CSS transition plus one IntersectionObserver. It used to be framer-motion,
+ * which was the only thing the page used it for and cost ~50KB of JavaScript and a
+ * hydrated motion component per reveal, on the phones that could least afford it.
+ *
+ * `data-reveal` is the hook the <noscript> rule in layout.tsx targets, so this
+ * content is not stranded at opacity 0 when JS never runs.
  */
 export function Reveal({
   children,
@@ -20,22 +25,17 @@ export function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
-
-  if (reduced) return <div className={className}>{children}</div>;
+  const ref = useRef<HTMLDivElement>(null);
+  useInView(ref);
 
   return (
-    <motion.div
-      // `data-reveal` is the hook the <noscript> rule in layout.tsx targets, so
-      // this content is not stranded at opacity:0 when JS never runs.
+    <div
+      ref={ref}
       data-reveal=""
       className={className}
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay, ease: "easeOut" }}
+      style={delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

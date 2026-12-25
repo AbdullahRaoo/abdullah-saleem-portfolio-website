@@ -8,6 +8,9 @@ import { allWork, selectedWork } from "@/lib/projects";
  * Selected Work: the featured case studies, each opening its own page. The
  * rest of the archive lives on /work.
  *
+ * The first two (one camera system, one platform) get a full-width row each, so the
+ * page has a clear lead instead of eight equal boxes.
+ *
  * Below `md` the cards become a native scroll-snap row instead of a stack.
  * Stacked, eight cards were 5,185px of phone scrolling before the visitor
  * reached anything else. Each card is 85% wide so the next one visibly peeks
@@ -37,9 +40,12 @@ export function Work() {
           aria-label="Selected projects"
           className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 md:mx-0 md:mt-12 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0"
         >
-          {selectedWork.map((project) => (
-            <li key={project.slug} className="flex w-[85%] shrink-0 snap-start md:w-auto">
-              <ProjectCard project={project} />
+          {selectedWork.map((project, i) => (
+            <li
+              key={project.slug}
+              className={`flex w-[85%] shrink-0 snap-start md:w-auto ${i < 2 ? "lg:col-span-2" : ""}`}
+            >
+              <ProjectCard project={project} size={i < 2 ? "lead" : "default"} />
             </li>
           ))}
         </ul>

@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { Reveal } from "@/components/ui/reveal";
 import { SectionWire } from "@/components/ui/section-wire";
+import { education, languages } from "@/lib/experience";
 import { site } from "@/lib/site";
 
 /**
@@ -54,9 +55,10 @@ export function About() {
                 Raspberry Pi), from data and training through to Dockerized deployment.
               </p>
               <p>
-                On MagicQC I put an end-to-end industrial CV system into production: garment
-                measurement to 0.2 cm from a camera, with the desktop app operators use and the
-                cloud platform managers report from. On a PPE monitoring system I built both halves
+                At Robionix Technologies I put an end-to-end industrial vision system into
+                production on a live line: garment measurement to 0.2 cm, taking a piece from about
+                1.2 minutes to about 10 seconds, with the desktop app operators use and the cloud
+                platform managers report from. On a PPE monitoring system I built both halves
                 again: per-worker hard-hat detection, and the multi-site dashboard a safety team
                 runs it from. That pairing is the pattern. The model is rarely the deliverable, the
                 product around it is.
@@ -67,6 +69,36 @@ export function About() {
                 a camera.
               </p>
             </div>
+          </Reveal>
+
+          <Reveal delay={0.12}>
+            <dl className="mt-10 grid gap-x-8 gap-y-5 border-t border-line pt-8 text-[15px] sm:grid-cols-2">
+              <div>
+                <dt className="eyebrow">Based in</dt>
+                <dd className="mt-2 text-text/90">
+                  {site.location.city}, {site.location.country} ({site.location.timezone}), working
+                  remotely
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Studied</dt>
+                <dd className="mt-2 text-text/90">
+                  {education.degree}, {education.school}, {education.period.split(" to ")[1]}
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Languages</dt>
+                <dd className="mt-2 text-text/90">
+                  {languages.map((l) => `${l.name} (${l.level.toLowerCase()})`).join(", ")}
+                </dd>
+              </div>
+              <div>
+                <dt className="eyebrow">Looking for</dt>
+                <dd className="mt-2 text-text/90">
+                  Full-time roles in full-stack or computer vision, and select freelance projects
+                </dd>
+              </div>
+            </dl>
           </Reveal>
         </div>
       </div>

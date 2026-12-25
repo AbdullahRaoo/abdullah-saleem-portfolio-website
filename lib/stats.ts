@@ -1,7 +1,10 @@
 import { allWork } from "@/lib/projects";
 
+/** How many are written up here. Read from the case studies, never typed in. */
+export const documentedWork = allWork.length;
+
 /**
- * The stat strip under the hero and inside the console panel.
+ * The stat strip under the hero.
  *
  * Honest framing: ~4 years building software, ~3 of those focused on computer
  * vision. Full-stack leads because most of the shipped work is full-stack.
@@ -15,8 +18,5 @@ export const stats = [
   { value: "4+", label: "Yrs full-stack" },
   { value: "3+", label: "Yrs computer vision" },
   { value: "120+", label: "Projects shipped" },
-  { value: "End to end", label: "Design to deploy" },
+  { value: String(documentedWork), label: "Case studies here" },
 ] as const;
-
-/** How many are written up here. Read from the case studies, never typed in. */
-export const documentedWork = allWork.length;

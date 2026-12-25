@@ -37,7 +37,7 @@ Signal-as-text tokens per theme: dark uses accent `#e77e4c` directly for the one
 - One orchestrated hero moment (viewport frames in, scan runs, telemetry starts), plus one reusable scroll reveal. GSAP optional; framer-motion already present is fine. Respect prefers-reduced-motion (settle to a static frame, no loops).
 
 ## Assets
-- Portrait: `public/abdullah-cv.webp` (real headshot, transparent cutout, from `npm run photo:cv`). Reuse.
+- Portrait: `public/portrait-cutout.webp` (real headshot, transparent cutout, from `npm run portrait`). Reuse.
 - Icons: IBM Plex Mono glyphs + inline SVG line icons at one stroke weight (no emoji). Fetch a consistent lucide/tabler set if icons are needed.
 - Photography split: portfolio is portrait + project schematics + client screenshots; no stock photography needed.
 
