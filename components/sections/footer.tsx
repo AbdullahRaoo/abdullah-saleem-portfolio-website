@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { mailto, site, socialLinks } from "@/lib/site";
+import { site, socialLinks } from "@/lib/site";
 
 /**
  * The closing section: one more CTA, real navigation instead of a single row
@@ -33,7 +33,7 @@ export function Footer() {
               Full-stack developer and computer vision engineer in Islamabad, working remotely.
             </p>
             <div className="mt-6">
-              <Button href={mailto()}>{site.cta.label}</Button>
+              <Button href={site.cta.href}>{site.cta.label}</Button>
             </div>
           </div>
 
@@ -44,6 +44,7 @@ export function Footer() {
                 ...site.nav,
                 { label: "Hire me", href: "/hire" },
                 { label: "CV", href: "/resume" },
+                { label: "Contact", href: "/contact" },
               ].map((item) => (
                 <li key={item.href}>
                   <a

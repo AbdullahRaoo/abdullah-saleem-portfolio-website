@@ -10,7 +10,7 @@ import { Footer } from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
 import { getProject } from "@/lib/projects";
 import { articleGraph } from "@/lib/schema";
-import { mailto, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { articles, getArticle, readingMinutes } from "@/lib/writing";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -154,7 +154,7 @@ export default async function ArticlePage({ params }: Params) {
             computer vision.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Button href={mailto()}>{site.cta.label}</Button>
+            <Button href={site.cta.href}>{site.cta.label}</Button>
             <Button href="/hire" variant="ghost">
               How I work
             </Button>

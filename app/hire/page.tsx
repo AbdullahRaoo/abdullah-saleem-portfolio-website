@@ -7,7 +7,7 @@ import { Footer } from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
 import { getProject } from "@/lib/projects";
 import { breadcrumbs, personId, websiteId } from "@/lib/schema";
-import { mailto, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 const title = `Hire a full-stack developer and computer vision engineer · ${site.name}`;
 const description =
@@ -35,7 +35,7 @@ const services = [
   {
     name: "Computer vision that runs on real hardware",
     body: "Real-time detection and tracking on edge devices (Jetson, Raspberry Pi) or on-premise GPUs, from data and training to deployment, with the operator software around the model.",
-    proof: ["magicqc", "ppe-monitoring", "uav-sar"],
+    proof: ["ppe-monitoring", "uav-sar", "virtual-try-on"],
   },
   {
     name: "Automation and AI agents",
@@ -72,8 +72,8 @@ const faqs = [
     a: "Both. Some projects are mine alone, and larger ones I do with a small team. I say which up front.",
   },
   {
-    q: "How do I know the numbers on your case studies are real?",
-    a: "Where a number is shown it comes from the client or from my own measurement, and the case studies label demo data and sample outputs as such. If I do not have a number, the page says so instead of guessing.",
+    q: "How do I know the numbers on your project pages are real?",
+    a: "Where a number is shown it comes from the client or from my own measurement, and the project pages label demo data and sample outputs as such. If I do not have a number, the page says so instead of guessing.",
   },
   {
     q: "What does a project cost?",
@@ -132,7 +132,7 @@ export default function HirePage() {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Button href={mailto()}>{site.cta.label}</Button>
+          <Button href={site.cta.href}>{site.cta.label}</Button>
           {site.resumeUrl ? (
             <Button href={site.resumeUrl} variant="ghost" download>
               Download CV
@@ -208,10 +208,7 @@ export default function HirePage() {
             build it and what is realistic.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button href={mailto()}>{site.cta.label}</Button>
-            <Button href="/#contact" variant="ghost">
-              Use the form
-            </Button>
+            <Button href={site.cta.href}>{site.cta.label}</Button>
           </div>
         </div>
       </main>

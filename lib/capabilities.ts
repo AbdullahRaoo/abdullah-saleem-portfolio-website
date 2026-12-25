@@ -16,17 +16,17 @@ export const skills: SkillRow[] = [
   {
     area: "Web platforms",
     tools: ["Next.js", "React", "TypeScript", "Laravel", "Django", "PHP"],
-    projects: ["realroyal", "fenix-brokers", "magicqc", "rentmind", "soyyo"],
+    projects: ["realroyal", "fenix-brokers", "rentmind", "soyyo"],
   },
   {
     area: "Databases",
     tools: ["PostgreSQL", "Supabase", "MySQL", "Drizzle"],
-    projects: ["realroyal", "fenix-brokers", "magicqc"],
+    projects: ["realroyal", "fenix-brokers", "soyyo"],
   },
   {
     area: "Computer vision",
     tools: ["PyTorch", "YOLO", "OpenCV", "object tracking"],
-    projects: ["magicqc", "ppe-monitoring", "uav-sar"],
+    projects: ["ppe-monitoring", "uav-sar", "virtual-try-on"],
   },
   {
     area: "Models on devices",

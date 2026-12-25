@@ -11,7 +11,7 @@ import { Footer } from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
 import { allWork, getProject, groupOf } from "@/lib/projects";
 import { projectGraph } from "@/lib/schema";
-import { mailto, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { testimonialFor } from "@/lib/testimonials";
 import { getArticle } from "@/lib/writing";
 
@@ -186,22 +186,43 @@ export default async function ProjectPage({ params }: Params) {
 
           {project.gallery?.length ? (
             <div className="pt-2">
-              <h2 className="font-display text-2xl leading-tight text-text">Screens</h2>
+              <h2 className="font-display text-2xl leading-tight text-text">{project.gallery.some((g) => g.video) ? "Video and screens" : "Screens"}</h2>
               <div className="mt-5 flex flex-col gap-8">
                 {project.gallery.map((shot) => (
                   <figure key={shot.caption}>
                     <div className="overflow-hidden rounded-xl border border-line bg-ink">
-                      <Image
-                        src={shot.src}
-                        alt={shot.alt}
-                        sizes="(min-width: 896px) 896px, 92vw"
-                        className={
-                          // A phone-shaped capture keeps a phone's width instead of being blown up.
-                          shot.src.height > shot.src.width * 1.4
-                            ? "mx-auto h-auto w-full max-w-[385px]"
-                            : "h-auto w-full"
-                        }
-                      />
+                      {shot.video ? (
+                        <video
+                          controls
+                          muted
+                          playsInline
+                          preload="none"
+                          poster={shot.src.src}
+                          width={shot.src.width}
+                          height={shot.src.height}
+                          aria-label={shot.alt}
+                          className={
+                            shot.src.height > shot.src.width
+                              ? "mx-auto h-auto w-full max-w-[385px]"
+                              : "h-auto w-full"
+                          }
+                        >
+                          <source src={shot.video} type="video/mp4" />
+                        </video>
+                      ) : (
+                        <Image
+                          src={shot.src}
+                          alt={shot.alt}
+                          sizes="(min-width: 896px) 896px, 92vw"
+                          className={
+                            // A phone-shaped capture keeps a phone's width instead of being blown up.
+                            shot.src.height > shot.src.width * 1.4
+                              ? "mx-auto h-auto w-full max-w-[385px]"
+                              : "mx-auto h-auto w-full"
+                          }
+                          style={{ maxWidth: Math.min(shot.src.width, 896) }}
+                        />
+                      )}
                     </div>
                     <figcaption className="mt-3 text-[14px] leading-relaxed text-muted">
                       {shot.caption}
@@ -238,9 +259,9 @@ export default async function ProjectPage({ params }: Params) {
             Tell me what you are trying to build. I usually reply within a day.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button href={mailto()}>{site.cta.label}</Button>
+            <Button href={site.cta.href}>{site.cta.label}</Button>
             <Button href="/work" variant="ghost">
-              See all work
+              All projects
             </Button>
           </div>
         </div>

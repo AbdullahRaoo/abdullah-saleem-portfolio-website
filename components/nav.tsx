@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { mailto, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 /**
  * Floating bottom navigation: a rounded, blurred bar near the bottom of the
@@ -14,14 +15,14 @@ import { mailto, site } from "@/lib/site";
  * CTA. Below `sm` the section links do not fit (the full bar measured 439px in
  * a 375px screen and clipped on both sides), so they move into a menu sheet
  * that opens above the bar, and the bar keeps only what earns thumb space:
- * back-to-top, theme, menu, and the primary CTA at the far right.
+ * home, theme, menu, and the primary CTA at the far right.
  */
 
 const MENU = [
   ...site.nav,
   { label: "Hire me", href: "/hire" },
   { label: "CV", href: "/resume" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function FloatingNav() {
@@ -73,13 +74,13 @@ export function FloatingNav() {
           <ul>
             {MENU.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
                   className="flex min-h-12 items-center rounded-xl px-4 text-[16px] font-medium text-text transition-colors active:bg-ink/40"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -89,23 +90,23 @@ export function FloatingNav() {
           aria-label="Primary"
           className="pointer-events-auto flex items-center gap-1 rounded-full border border-line bg-surface/80 p-1.5 shadow-[0_8px_30px_rgb(0_0_0/0.25)] backdrop-blur-md"
         >
-          <a
-            href="#top"
-            aria-label={`AS: ${site.name}, back to top`}
+          <Link
+            href="/"
+            aria-label={`AS: ${site.name}, home page`}
             className="grid size-11 shrink-0 place-items-center rounded-full font-display text-sm font-bold tracking-tight text-text sm:block sm:size-auto sm:pl-3 sm:pr-1"
           >
             AS
-          </a>
+          </Link>
 
           <ul className="hidden items-center sm:flex">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   className="block rounded-full px-4 py-2 text-[13px] font-medium text-muted transition-colors hover:bg-ink/40 hover:text-text"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -138,7 +139,7 @@ export function FloatingNav() {
           </span>
 
           <Button
-            href={mailto()}
+            href={site.cta.href}
             className="ml-1 shrink-0 px-4 text-[12px] sm:px-4 sm:py-2.5 sm:text-[11px]"
           >
             {site.cta.label}

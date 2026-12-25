@@ -1,6 +1,6 @@
 # Abdullah Saleem, personal portfolio
 
-Source of [abdullahsaleem.dev](https://www.abdullahsaleem.dev). A Next.js 15 site for a **full-stack developer and computer vision engineer** in Islamabad: platforms and ERP-style systems, business sites, automation, and real-time vision that runs on real hardware. Open to full-time roles and select freelance work.
+Source of [abdullahsaleem.dev](https://abdullahsaleem.dev). A Next.js 15 site for a **full-stack developer and computer vision engineer** in Islamabad: platforms and ERP-style systems, business sites, automation, and real-time vision that runs on real hardware. Open to full-time roles and select freelance work.
 
 Full-stack leads because most of the shipped work is full-stack. Computer vision is the differentiator that sits alongside it, not the whole practice.
 
@@ -69,9 +69,9 @@ Every page is prerendered; the only server route is `POST /api/contact`.
    - `CONTACT_FROM` once a sender domain is verified on Resend.
 
    Redeploy after adding either one.
-3. **Domain** (Project, Settings, Domains): add `abdullahsaleem.dev` and `www.abdullahsaleem.dev`, set `www` as the canonical host and redirect the apex to it (308). `site.url` in `lib/site.ts` is `https://www.abdullahsaleem.dev` and drives canonical tags, OG URLs, `robots.txt`, the sitemap and structured data. If the canonical host ever changes, change that line too.
+3. **Domain** (Project, Settings, Domains): add `abdullahsaleem.dev` and `www.abdullahsaleem.dev`, set the bare domain as the primary host and redirect `www` to it (308). `site.url` in `lib/site.ts` is `https://abdullahsaleem.dev` and drives canonical tags, OG URLs, `robots.txt`, the sitemap and structured data. If the canonical host ever changes, change that line too.
 4. **Analytics** (Project, Analytics, Enable). `@vercel/analytics` is already in the layout and does nothing until this is switched on. Locally it logs a 404 for `/_vercel/insights/script.js`; that is expected.
-5. **Search**: verify the property in Google Search Console and Bing Webmaster Tools, then submit `https://www.abdullahsaleem.dev/sitemap.xml`.
+5. **Search**: verify the property in Google Search Console and Bing Webmaster Tools, then submit `https://abdullahsaleem.dev/sitemap.xml`.
 
 ## Design
 

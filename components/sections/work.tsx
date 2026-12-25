@@ -26,7 +26,7 @@ export function Work() {
           href="/work"
           className="-my-2.5 py-2.5 text-[15px] font-medium text-text underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-text"
         >
-          All {allWork.length} case studies
+          All {allWork.length} projects
         </Link>
       </div>
 

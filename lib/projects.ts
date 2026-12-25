@@ -13,6 +13,16 @@ import ferretiendaShot from "@/public/projects/ferretienda-perez/shot.webp";
 import hsmWhatsapp from "@/public/projects/hsm-lead-routing/whatsapp-chat.webp";
 import libreriaShot from "@/public/projects/libreria-atlantic/shot.webp";
 import magicqcDashboard from "@/public/projects/magicqc/qc-dashboard.png";
+import magicqcStation from "@/public/projects/magicqc/station.webp";
+import magicqcStationPoster from "@/public/projects/magicqc/station-poster.webp";
+import debugmeDashboard from "@/public/projects/debugme/dashboard.webp";
+import debugmeInterview from "@/public/projects/debugme/interview.webp";
+import receptionistDemo from "@/public/projects/ai-receptionist/demo-call.webp";
+import rentmindChat from "@/public/projects/rentmind/conversation.webp";
+import rentmindRent from "@/public/projects/rentmind/rent-estimate.webp";
+import uavGrid from "@/public/projects/uav-sar/mission-planner-grid.webp";
+import uavPlanner from "@/public/projects/uav-sar/mission-planner.webp";
+import unoCards from "@/public/projects/uno-whos-turn/cards.webp";
 import nhShot from "@/public/projects/nh-podologo/shot.webp";
 import ppeAnalytics from "@/public/projects/ppe-monitoring/analytics.webp";
 import ppeDashboard from "@/public/projects/ppe-monitoring/dashboard.webp";
@@ -33,7 +43,6 @@ import soyyoLayouts from "@/public/projects/soyyo/dash-layouts.webp";
 import soyyoPricing from "@/public/projects/soyyo/pricing.webp";
 import transGaviasShot from "@/public/projects/trans-las-gavias/shot.webp";
 import transportesShot from "@/public/projects/transportes-diego/shot.webp";
-import uavGroundStation from "@/public/projects/uav-sar/ground-station.webp";
 import uavMissionMap from "@/public/projects/uav-sar/mission-map.webp";
 import uavSimulation from "@/public/projects/uav-sar/simulation.webp";
 import uavTracking from "@/public/projects/uav-sar/tracking.webp";
@@ -81,6 +90,8 @@ export type GalleryShot = {
   alt: string;
   /** Says what the reader is looking at. Without it a screenshot is decoration. */
   caption: string;
+  /** A short silent clip. `src` is then its poster, and nothing downloads until play. */
+  video?: string;
 };
 
 export type ProjectLink = { label: string; href: string };
@@ -109,8 +120,8 @@ export type Project = {
   outcome: string;
   stack: string[];
   media: Media;
-  /** Real exchanges, word for word from the lead screenshot, shown on cards in its place. */
-  chat?: { question: string; answer: string }[];
+  /** A real conversation in faithful English translation, shown on a phone in place of the picture. */
+  chat?: { question: string; answer: string; time: string }[];
   /** Extra frames, shown only on the case-study page. */
   gallery?: GalleryShot[];
   /** A quiet line under the lead picture, e.g. when it is an illustration. */
@@ -138,7 +149,7 @@ export const projects: Project[] = [
     role: "Rebuilt the product end to end, from data model to payments",
     metaTitle: "Real: a gifting platform for creators, built with Next.js and PostgreSQL",
     metaDescription:
-      "Case study: a wishlist and gifting platform for Colombian creators, rebuilt from a no-code app into Next.js and PostgreSQL with local payments and 42 stores.",
+      "A wishlist and gifting platform for Colombian creators, rebuilt from a no-code app into Next.js and PostgreSQL with local payments and 42 stores.",
     whatItIs:
       "A wishlist and gifting platform for Colombian creators: fans buy the gifts on a creator's list from local stores, and neither side ever sees the other's name or address.",
     metric: { value: "42", label: "Colombian stores to gift from" },
@@ -198,7 +209,7 @@ export const projects: Project[] = [
     role: "Took a white-label platform from first draft to paid launch",
     metaTitle: "Soyyo: a link-in-bio SaaS with local payments, taken from draft to launch",
     metaDescription:
-      "Case study: a link-in-bio platform for Colombian creators and small shops, with WhatsApp orders, Bancolombia QR, three plans and 198 themes.",
+      "A link-in-bio platform for Colombian creators and small shops, with WhatsApp orders, Bancolombia QR, three plans and 198 themes.",
     whatItIs:
       "A link-in-bio platform for Colombian creators and small shops: one page for socials, shop, videos, WhatsApp orders and a Bancolombia payment QR, on free and paid plans.",
     metric: { value: "198", label: "page themes, free plan included" },
@@ -241,7 +252,7 @@ export const projects: Project[] = [
     role: "Both halves: the detection and the dashboard around it",
     metaTitle: "PPE detection for construction sites: a hard hat monitoring system with a safety dashboard",
     metaDescription:
-      "Case study: site cameras that check every worker's hard hat and vest, and a multi-site Next.js dashboard with compliance rates, trends and a violation log.",
+      "Site cameras that check every worker's hard hat and vest, and a multi-site Next.js dashboard with compliance rates, trends and a violation log.",
     whatItIs:
       "Site cameras that check every worker is wearing their hard hat and vest, and a dashboard where a safety team watches compliance across every site and gets alerted the moment someone is not.",
     // TODO(abdullah): swap for a hard number once a client clears it (sites
@@ -304,7 +315,7 @@ export const projects: Project[] = [
     role: "Computer vision engineer at Robionix Technologies: models, deployment and the operator's screen",
     metaTitle: "Garment measurement with computer vision: 1.2 minutes to 10 seconds per piece",
     metaDescription:
-      "Case study: an overhead camera that measures garments in centimetres in seconds, deployed on a live factory floor, with a QC dashboard and cloud platform.",
+      "An overhead camera that measures garments in centimetres in seconds, deployed on a live factory floor, with a QC dashboard and cloud platform.",
     whatItIs:
       "A camera station that measures garments in centimetres in seconds, replacing the tape measure at quality control.",
     metric: { value: "1.2 min to 10 s", label: "to measure one garment, on a live production floor" },
@@ -323,9 +334,23 @@ export const projects: Project[] = [
     stack: ["OpenCV", "Python", "Laravel", "MySQL", "Windows EXE"],
     media: {
       kind: "image",
-      src: magicqcDashboard,
-      alt: "MagicQC quality-control dashboard showing garment measurement results and pass/fail rates",
+      src: magicqcStation,
+      focus: "center",
+      alt: "The measuring station: a table under a lit camera hood, a large screen showing a sweater with its measurements drawn on it, and a touch screen for the operator",
     },
+    gallery: [
+      {
+        src: magicqcStationPoster,
+        video: "/projects/magicqc/station.mp4",
+        alt: "The station's screen showing a sweater with sleeve and shoulder measurements in centimetres",
+        caption: "The station on the production floor: the garment is laid flat and the measurements appear on the screen.",
+      },
+      {
+        src: magicqcDashboard,
+        alt: "The MagicQC dashboard showing garment measurement results and pass/fail rates",
+        caption: "The manager's dashboard, with brands, operators and purchase orders.",
+      },
+    ],
     href: "https://magicqc.online/",
   },
   {
@@ -336,7 +361,7 @@ export const projects: Project[] = [
     role: "Designed and built the pipeline",
     metaTitle: "AI virtual try-on: put any garment on a model photo without a reshoot",
     metaDescription:
-      "Case study: a virtual try-on pipeline that puts any garment on any model photo, keeping pose, lighting and body shape, with a masking engine and a LoRA-tuned diffusion model.",
+      "A virtual try-on pipeline that puts any garment on any model photo, keeping pose, lighting and body shape, with a masking engine and a LoRA-tuned diffusion model.",
     whatItIs:
       "Put any garment on any model photo, keeping pose, lighting and body shape, without a new photoshoot for every product.",
     // TODO(abdullah): add a real metric (render time, or conversion lift if a
@@ -380,7 +405,7 @@ export const projects: Project[] = [
     role: "Detection, geolocation, autonomy and the ground station",
     metaTitle: "Search and rescue drone: on-board person detection with ROS 2 and a Raspberry Pi",
     metaDescription:
-      "Case study: an autonomous search-and-rescue drone that finds people on board a Raspberry Pi, turns detections into GPS positions and flies a ROS 2 state machine.",
+      "An autonomous search-and-rescue drone that finds people on board a Raspberry Pi, turns detections into GPS positions and flies a ROS 2 state machine.",
     whatItIs:
       "A search-and-rescue drone that finds people from the air and decides on board, in real time, instead of streaming video to a server. It flew on a real drone, where it detected and followed a person.",
     // TODO(abdullah): add the on-aircraft frame rate. The 81.8 FPS in the gallery is
@@ -395,16 +420,22 @@ export const projects: Project[] = [
     stack: ["ROS 2", "YOLO", "NCNN", "ONNX", "OpenCV", "Raspberry Pi", "Gazebo / SITL"],
     media: {
       kind: "image",
-      src: uavTracking,
+      src: uavPlanner,
       focus: "center",
-      alt: "The simulated terrain the drone is flying over, beside a MOT tracking window holding a lock on a person, with the detection log streaming underneath",
+      alt: "The SkyResQ ground station: a satellite map with the search area drawn on it, the mission settings on the right and the drone in the corner",
     },
     gallery: [
       {
-        src: uavGroundStation,
-        alt: "SkyResQ ground control station: a dark mission map with the search area plotted, a live camera feed inset, and the mission planner panel on the right",
+        src: uavGrid,
+        video: "/projects/uav-sar/mission-planner.mp4",
+        alt: "Screen recording of the mission planner",
         caption:
-          "The mission planner an operator flies from: draw the search area, set altitude and speed, upload to the aircraft.",
+          "Planning a search: draw the area on the map, set height and speed, and the flight path is generated and sent to the drone.",
+      },
+      {
+        src: uavTracking,
+        alt: "The simulated terrain the drone is flying over, beside a tracking window holding a lock on a person, with the detection log underneath",
+        caption: "In simulation: the drone's own view, with a person found and followed.",
       },
       {
         src: uavMissionMap,
@@ -466,16 +497,27 @@ export const projects: Project[] = [
     outcome:
       "Manual data entry is gone entirely, response times dropped sharply, and the booking calendar stays full without an administrator babysitting an inbox.",
     stack: ["n8n", "WhatsApp API", "GoHighLevel", "LLM routing", "Webhooks"],
+    mediaNote:
+      "The bot's real conversation, translated into English. The original in Spanish is below.",
     chat: [
       {
-        question: "¿Realizan densitometrías?",
+        question: "Do you do bone density scans?",
         answer:
-          "Sí, en el Hospital Santa Margarita realizamos densitometrías. Si deseas más información o quieres agendar una cita, estoy aquí para ayudarte. ¿Te gustaría reservar una cita para una densitometría?",
+          "Yes, at Hospital Santa Margarita we do bone density scans. If you would like more information or want to book an appointment, I'm here to help. Would you like to book a bone density scan?",
+        time: "4:07 am",
       },
       {
-        question: "¿Hacen TAC con contraste?",
+        question: "Do you do CT scans with contrast?",
         answer:
-          "Sí, en el Hospital Santa Margarita realizamos TAC con contraste. Si deseas más información o quieres agendar una cita, estoy aquí para ayudarte. ¿Te gustaría reservar una cita para un TAC con contraste?",
+          "Yes, at Hospital Santa Margarita we do CT scans with contrast. If you would like more information or want to book an appointment, I'm here to help. Would you like to book a CT scan with contrast?",
+        time: "4:07 am",
+      },
+    ],
+    gallery: [
+      {
+        src: hsmWhatsapp,
+        alt: "The original WhatsApp conversation in Spanish: a patient asks about gynecology, bone density scans, CT with contrast and the clinic's address, and each question gets a direct answer",
+        caption: "The original conversation, in Spanish. The bot answers in the patient's own language.",
       },
     ],
     media: {
@@ -543,15 +585,12 @@ export const projects: Project[] = [
     outcome:
       "The phone is answered every time, the calendar fills itself, and staff only pick up the conversations that need a human. It reuses the routing I shipped for the hospital project.",
     stack: ["Voice agents", "WhatsApp API", "LLM routing", "n8n", "Calendar + CRM sync"],
+    mediaNote: "From my demo video. The company, the caller and the address are invented.",
     media: {
-      kind: "schematic",
-      caption: "Every call answered, anything sensitive handed to a person.",
-      steps: [
-        { label: "Call or WhatsApp", role: "input" },
-        { label: "Voice and chat agent", role: "ai" },
-        { label: "Live calendar + CRM", role: "logic" },
-        { label: "Human handover", role: "output" },
-      ],
+      kind: "image",
+      src: receptionistDemo,
+      focus: "center",
+      alt: "Demo of a night call: the AI receptionist talks to the caller on the left while the job form on the right fills in with the problem, address, urgency and technician",
     },
   },
   {
@@ -591,7 +630,7 @@ export const projects: Project[] = [
     role: "Card recognition on the Pi and the companion app",
     metaTitle: "Card game camera on a Raspberry Pi: real-time card recognition with a phone app",
     metaDescription:
-      "Case study: a small camera that recognises every card on the table in real time on a Raspberry Pi, checks it may be played, and drives a phone app that shows whose turn it is.",
+      "A small camera that recognises every card on the table in real time on a Raspberry Pi, checks it may be played, and drives a phone app that shows whose turn it is.",
     whatItIs:
       "A small camera watches the card game on your table, checks every card, and an app on your phone shows whose turn it is.",
     problem: "In a fast card game people lose track of whose turn it is, and a wrong card is easy to miss.",
@@ -601,15 +640,12 @@ export const projects: Project[] = [
       "The camera checks every card as it lands on the table and the app follows the game, so the table always knows who is next.",
     stack: ["Computer vision", "Raspberry Pi", "Python", "Mobile app"],
     media: {
-      kind: "schematic",
-      caption: "The table is watched by a computer the size of a bank card.",
-      steps: [
-        { label: "Camera at the table", role: "input" },
-        { label: "Card recognition on a Pi", role: "ai" },
-        { label: "Rules check", role: "logic" },
-        { label: "Phone app", role: "output" },
-      ],
+      kind: "image",
+      src: unoCards,
+      focus: "center",
+      alt: "A grid of playing cards on a table, each with a box and a label for its colour, number or action, such as Yellow Card, Reverse and Number 9",
     },
+    mediaNote: "The model's test results: colour, number and action read from each card.",
   },
   {
     slug: "debugme",
@@ -629,16 +665,19 @@ export const projects: Project[] = [
       "A full-stack application where an LLM conducts the interview: it poses technical problems, asks contextual follow-up questions, evaluates the candidate's code and answers, and returns structured feedback on performance.",
     outcome: "Built at an IEEE hackathon and awarded third place. The source is public.",
     stack: ["Python", "OpenAI API", "Prompt engineering", "Web front end"],
+    mediaNote: "The app's own sample interview, not a real candidate or company.",
     media: {
-      kind: "schematic",
-      caption: "An interview run by a model, with the scoring done at the end.",
-      steps: [
-        { label: "Candidate", role: "input" },
-        { label: "LLM interviewer", role: "ai" },
-        { label: "Follow-ups and evaluation", role: "logic" },
-        { label: "Structured feedback", role: "output" },
-      ],
+      kind: "image",
+      src: debugmeInterview,
+      alt: "The interview room: the AI interviewer on video, its questions as a live transcript, and a Python code editor with a two-sum exercise",
     },
+    gallery: [
+      {
+        src: debugmeDashboard,
+        alt: "The DebugMe dashboard with practice scores, a performance chart and a skill assessment",
+        caption: "The candidate's dashboard, shown with sample data.",
+      },
+    ],
     links: [{ label: "Source on GitHub", href: "https://github.com/AbdullahRaoo/DebugMe" }],
   },
   {
@@ -935,15 +974,18 @@ export const projects: Project[] = [
       "Three separate AI pipelines and a conversational layer, served inside one product dashboard rather than as separate notebooks. The source is public.",
     stack: ["Django", "Next.js", "LangChain", "OpenAI", "XGBoost", "FAISS"],
     media: {
-      kind: "schematic",
-      caption: "Three pipelines behind one dashboard, with a chat layer on top.",
-      steps: [
-        { label: "Property and tenant data", role: "input" },
-        { label: "Screening, pricing, maintenance", role: "ai" },
-        { label: "Django + WebSockets", role: "logic" },
-        { label: "Dashboard and chat", role: "output" },
-      ],
+      kind: "image",
+      src: rentmindRent,
+      focus: "center",
+      alt: "The RentMind assistant giving a suggested rent range with a confidence level, and a table comparing similar flats in London",
     },
+    gallery: [
+      {
+        src: rentmindChat,
+        alt: "The landlord asks for the rent of a three-bedroom flat in Kensington and the assistant asks for the missing details",
+        caption: "Asked for a rent, the assistant first collects the details it is missing, then runs the pricing model.",
+      },
+    ],
     links: [{ label: "Source on GitHub", href: "https://github.com/AbdullahRaoo/RentMind-AI-for-Landlords" }],
   },
 ];
@@ -961,7 +1003,7 @@ const publishable = projects.filter((p) => !p.draft);
 const FEATURED_ORDER = [
   "realroyal",
   "ppe-monitoring",
-  "magicqc",
+  "virtual-try-on",
   "uav-sar",
   "fenix-brokers",
   "soyyo",
@@ -977,7 +1019,10 @@ export const selectedWork = FEATURED_ORDER.map((slug) => {
 
 export const allWork: Project[] = [
   ...selectedWork,
-  ...publishable.filter((p) => !(FEATURED_ORDER as readonly string[]).includes(p.slug)),
+  ...publishable
+    .filter((p) => !(FEATURED_ORDER as readonly string[]).includes(p.slug))
+    // Local work, kept in the archive but never leading it.
+    .sort((a, b) => Number(a.slug === "magicqc") - Number(b.slug === "magicqc")),
 ];
 
 export function getProject(slug: string) {

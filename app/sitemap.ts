@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/hire", 0.8),
     page("/writing", 0.8),
     page("/resume", 0.7),
+    page("/contact", 0.7),
     ...allWork.map((p) => page(`/work/${p.slug}`, 0.7)),
     ...articles.map((a) => page(`/writing/${a.slug}`, 0.7, a.published)),
   ];

@@ -29,10 +29,17 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
+    project: "hsm-lead-routing",
+    company: "HSM Administration",
+    author: "Management",
+    featured: true,
+    quote:
+      "Patient inquiries now route automatically through n8n and GoHighLevel, and our WhatsApp chatbot handles lead generation in real time. Manual data entry is gone and response times improved dramatically, a seamless AI-powered lead system that keeps our calendar full.",
+  },
+  {
     project: "magicqc",
     company: "MagicQC",
     author: "Founder",
-    featured: true,
     quote:
       "They didn't just build our website, they built our entire computer-vision size-measurement system from the ground up. Our manufacturing clients now measure garments in seconds with near-zero error. MagicQC wouldn't exist without them.",
   },
@@ -40,16 +47,9 @@ export const testimonials: Testimonial[] = [
     project: "uno-whos-turn",
     company: "The maker of a card game app",
     author: "Creator",
-    quote:
-      "Our app uses computer vision to detect Uno cards front and back, no more cheating. It validates every card and tracks whose turn it is. They deployed the vision engine on Raspberry Pi and built a companion mobile app, all running smoothly in real time.",
-  },
-  {
-    project: "hsm-lead-routing",
-    company: "HSM Administration",
-    author: "Management",
     featured: true,
     quote:
-      "Patient inquiries now route automatically through n8n and GoHighLevel, and our WhatsApp chatbot handles lead generation in real time. Manual data entry is gone and response times improved dramatically, a seamless AI-powered lead system that keeps our calendar full.",
+      "Our app uses computer vision to detect Uno cards front and back, no more cheating. It validates every card and tracks whose turn it is. They deployed the vision engine on Raspberry Pi and built a companion mobile app, all running smoothly in real time.",
   },
   {
     project: "seo-automation-engine",

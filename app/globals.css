@@ -218,6 +218,21 @@
   box-shadow: 0 0 10px 1px rgb(62 207 142 / 0.55);
 }
 
+/* The mark on a picture in the hero's work window locks on the way the portrait's does. */
+@keyframes hero-mark-in {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-mark {
+  animation: hero-mark-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.12s backwards;
+}
+
 /* The cinematic hero's pieces start hidden in CSS, not JS. Setting this in an
    effect left the settled composition visible in the server HTML for a frame,
    so the panels flashed on screen before the sequence began. The <noscript>

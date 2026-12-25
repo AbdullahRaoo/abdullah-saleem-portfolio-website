@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import { WhatsAppPhone } from "@/components/whatsapp-phone";
 import type { Project } from "@/lib/projects";
 
 /**
@@ -10,8 +11,8 @@ import type { Project } from "@/lib/projects";
  * `fit: "contain"` and are shown whole. The case-study page passes
  * `whole` and always gets the full picture.
  *
- * A project with `chat` shows real exchanges as text on a card, because a chat
- * screenshot is unreadable at that size; its case study shows the screenshot.
+ * A project with `chat` shows the conversation on a phone, because a chat
+ * screenshot is unreadable at card size.
  *
  * Projects with no screenshot get a diagram of how the system works instead.
  */
@@ -29,22 +30,12 @@ export function ProjectVisual({
   /** The lead rows show a larger picture. */
   wide?: boolean;
 }) {
-  if (project.chat && !whole) {
+  if (project.chat) {
+    const phone = <WhatsAppPhone chat={project.chat} contact="Hospital assistant" full={whole} />;
+    if (whole) return <div className="cv-panel flex justify-center px-4 py-10 sm:py-14">{phone}</div>;
     return (
-      <div lang="es" className="@container w-full">
-        <div className="flex flex-col justify-center gap-3 overflow-hidden rounded-lg border border-line bg-surface p-5 @sm:aspect-[16/10] text-[13px] leading-snug @md:p-7 @md:text-[17px]">
-          {project.chat.map(({ question, answer }, i) => (
-            // Small cards have room for one exchange, the wide row for two.
-            <div key={question} className={`flex-col gap-3 ${i === 0 ? "flex" : "hidden @2xl:flex"}`}>
-              <p className="max-w-[80%] self-end rounded-lg rounded-br-sm bg-primary px-3.5 py-2.5 font-medium text-on-primary">
-                {question}
-              </p>
-              <p className="max-w-[88%] self-start rounded-lg rounded-bl-sm border border-line bg-bg px-3.5 py-2.5 text-text">
-                {answer}
-              </p>
-            </div>
-          ))}
-        </div>
+      <div className="cv-panel flex h-[17rem] w-full justify-center overflow-hidden rounded-lg border border-line bg-surface px-4 pt-6 sm:h-auto sm:aspect-[16/10]">
+        {phone}
       </div>
     );
   }
@@ -55,7 +46,8 @@ export function ProjectVisual({
     return (
       <div
         className={`relative w-full overflow-hidden bg-ink ${whole ? "" : "aspect-[16/10] rounded-lg border border-line"}`}
-        style={whole ? { aspectRatio: `${src.width} / ${src.height}` } : undefined}
+        // Never larger than the file itself, so small captures stay sharp.
+        style={whole ? { aspectRatio: `${src.width} / ${src.height}`, maxWidth: src.width, marginInline: "auto" } : undefined}
       >
         <Image
           src={src}

@@ -47,7 +47,7 @@ export function GET() {
     "",
     ...articles.map((a) => `- [${a.title}](${site.url}/writing/${a.slug}): ${a.description}`),
     "",
-    `## All case studies (${allWork.length})`,
+    `## All projects (${allWork.length})`,
     "",
     ...allWork.map((p) => `- [${p.name}](${site.url}/work/${p.slug})`),
     "",

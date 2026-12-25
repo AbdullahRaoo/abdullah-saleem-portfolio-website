@@ -13,7 +13,7 @@ import { documentedWork } from "@/lib/stats";
 
 const title = `Projects: full-stack platforms, computer vision, automation and business sites · ${site.name}`;
 const description =
-  "Case studies from a full-stack developer and computer vision engineer: platforms and SaaS, real-time vision on real hardware, AI agents and automation, and business sites.";
+  "Projects by a full-stack developer and computer vision engineer: platforms and SaaS, real-time vision on real hardware, AI agents and automation, and business sites.";
 
 export const metadata: Metadata = {
   title: { absolute: title },

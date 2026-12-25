@@ -11,7 +11,7 @@ export const documentedWork = allWork.length;
  * documents a subset, and /work says so.
  */
 export const results = [
-  { value: "10 seconds", label: "to measure a garment, down from 1.2 minutes", source: "MagicQC", href: "/work/magicqc" },
+  { value: "42 stores", label: "to buy gifts from, on one platform in Colombia", source: "Real", href: "/work/realroyal" },
   { value: "+50%", label: "client inquiries, two months after launch", source: "Fenix Brokers", href: "/work/fenix-brokers" },
   { value: "+45%", label: "organic traffic, reported by the client", source: "SEO automation", href: "/work/seo-automation-engine" },
   { value: "120+", label: "projects delivered, alone and in teams", source: `${documentedWork} written up`, href: "/work" },

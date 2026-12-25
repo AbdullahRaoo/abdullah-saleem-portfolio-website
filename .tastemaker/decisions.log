@@ -246,3 +246,9 @@ Asked for: "make sure that AI slop is removed". Judged as HR, a CEO, a peer engi
 - Hospital chat card is the real exchange as text; the screenshot was unreadable at card size.
 - Case studies end with pictures of related work. Articles show their project's picture. No boxed asides.
 - The small grey label style (.eyebrow) is deleted; the resume has real headings. The PDF layout is unchanged.
+2026-12-25 | resolved | MagicQC is not featured on the home page, in the hero, in the main numbers or in the reviews (user request). It stays last in its group on /work.
+2026-12-25 | resolved | "Get in touch" always opens /contact, never the mail app; the nav's Work opens /work and AS opens the home page (user request).
+2026-12-25 | resolved | Plain words: "projects" and "work", never "case studies" in visible text (user request).
+2026-12-25 | pending-review | Hero work window: every picture carries one detection-style mark naming what to look at, one plain sentence, and thumbnail tabs.
+2026-12-25 | pending-review | WhatsApp phone in HTML with an English translation of the real Spanish chat, original on the project page.
+2026-12-25 | pending-review | Favicon: an A inside detection corners with an orange target.

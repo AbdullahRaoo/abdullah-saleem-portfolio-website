@@ -12,18 +12,17 @@ export const site = {
    * The canonical host, and the one value that decides what goes in the
    * canonical tags, OG URLs, robots.txt and the sitemap.
    *
-   * www, not the apex: the apex is configured in Vercel as a 308 redirect to
-   * www, so pointing canonical at the apex would aim every canonical tag at a
-   * URL that immediately redirects. If that redirect is ever reversed, this
-   * line has to move with it.
+   * The bare domain. In Vercel, www redirects (308) to it. If that is ever
+   * reversed, this line has to move with it, or every canonical tag points at a
+   * URL that redirects.
    */
-  url: "https://www.abdullahsaleem.dev",
+  url: "https://abdullahsaleem.dev",
   email: "hi@abdullahsaleem.dev",
   emailFallback: "abdullahsaleem75911@gmail.com",
 
   title: "Abdullah Saleem · Full-Stack Developer & Computer Vision Engineer",
   description:
-    "Full-stack developer and computer vision engineer in Islamabad. ERP and admin platforms, websites, automation, and real-time detection on Raspberry Pi, Jetson and factory cameras.",
+    "Abdullah Saleem is a full-stack developer and computer vision engineer in Islamabad. Web platforms, automation, and real-time detection on Raspberry Pi, Jetson and factory cameras.",
 
   /** Where I am. Remote work is the norm, so the time zone is stated, not implied. */
   location: {
@@ -36,6 +35,7 @@ export const site = {
   /** The one primary action. Same label, same target, every time it appears. */
   cta: {
     label: "Get in touch",
+    href: "/contact",
     subject: "Let's talk",
   },
 
@@ -66,7 +66,7 @@ export const site = {
   proofNote: "Client feedback on work I delivered, solo and with a team.",
 
   nav: [
-    { label: "Work", href: "/#work" },
+    { label: "Work", href: "/work" },
     { label: "Experience", href: "/#experience" },
     { label: "Writing", href: "/writing" },
     { label: "About", href: "/#about" },

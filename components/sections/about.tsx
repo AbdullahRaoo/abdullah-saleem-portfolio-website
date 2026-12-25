@@ -33,14 +33,13 @@ export function About() {
               the automation that saves someone from typing the same thing twice.
             </p>
             <p>
-              For about three years I have also worked on computer vision. At Robionix Technologies
-              I put a garment-measuring camera station on a live production line. It measures to
-              0.2 cm and takes about 10 seconds per piece, where checking by hand took about 1.2
-              minutes. I also built the app its operators use.
+              For about three years I have also worked on computer vision: site cameras that check
+              hard hats, a drone that finds people from the air, and, at Robionix Technologies, an
+              inspection station that runs on a live production line.
             </p>
             <p>
-              I prefer to own a job from the first sketch to the server it runs on. On the PPE
-              monitoring project, for example, I built both the hard hat detection and the
+              On most projects I do both halves, the model and the software around it. For the PPE
+              monitoring project I built both the hard hat detection and the
               dashboard a safety team reads it from.
             </p>
             <p>

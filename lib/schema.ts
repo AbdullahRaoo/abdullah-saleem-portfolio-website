@@ -17,7 +17,7 @@ export const personId = `${site.url}/#person`;
 export const websiteId = `${site.url}/#website`;
 
 /** Date the content last changed, for sitemap and structured data. Bump on real edits. */
-export const contentUpdated = "2026-12-24";
+export const contentUpdated = "2026-12-25";
 
 const abs = (path: string) => `${site.url}${path}`;
 

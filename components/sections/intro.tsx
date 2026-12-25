@@ -21,12 +21,12 @@ export function Intro() {
             I build web platforms and computer vision systems, start to finish.
           </h2>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-muted sm:text-lg">
-            Recent work: a gifting platform with local payments in Colombia, a camera station that
-            measures garments on a factory line, and a drone that finds people from the air. I do
+            Recent work: a gifting platform with local payments in Colombia, site cameras that spot a
+            missing hard hat, and a drone that finds people from the air. I do
             the models, the back end, the interface and the deployment.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button href="#contact">{site.cta.label}</Button>
+            <Button href={site.cta.href}>{site.cta.label}</Button>
             {site.resumeUrl ? (
               <Button href={site.resumeUrl} variant="ghost" download>
                 Download CV

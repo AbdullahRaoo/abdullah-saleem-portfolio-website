@@ -117,10 +117,10 @@ export const skillGroups = [
 
 /** The projects worth a line on a one-page CV, by slug. */
 export const resumeProjects = [
-  "magicqc",
   "ppe-monitoring",
   "uav-sar",
   "realroyal",
   "fenix-brokers",
   "hsm-lead-routing",
+  "magicqc",
 ] as const;
